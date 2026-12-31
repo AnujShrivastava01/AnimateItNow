@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
   <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="designs.css">
   <link rel="stylesheet" href="community.css" />
   <script src="site.js"></script>
 </head>
@@ -21,8 +22,7 @@
     <main class="leaderboard-main">
       <section class="ds-hero">
         <div class="container">
-          <span class="ds-eyebrow"><i class="fas fa-trophy"></i> Leaderboard</span>
-          <h1>Contributor <span class="gradient-text">leaderboard</span></h1>
+          <h1>Contributor leaderboard</h1>
           <p>Track contributions and celebrate our amazing community members.</p>
         </div>
       </section>
@@ -31,15 +31,15 @@
             <!-- Stats Section -->
             <div class="leaderboard-stats">
                 <div class="stat-card">
-                    <div class="stat-value" id="totalContributors">0</div>
+                    <div class="stat-value" id="totalContributors">–</div>
                     <div class="stat-label">Contributors</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value" id="totalPRs">0</div>
+                    <div class="stat-value" id="totalPRs">–</div>
                     <div class="stat-label">Total Contributions</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value" id="totalPoints">0</div>
+                    <div class="stat-value" id="totalPoints">–</div>
                     <div class="stat-label">Total Points</div>
                 </div>
             </div>
@@ -115,8 +115,8 @@
 
             <!-- Download Section -->
             <div class="download-section">
-                <button class="download-button" onclick="downloadExcel()">
-                    <i class="fas fa-download"></i> Download as Excel
+                <button class="download-button" onclick="downloadCsv()">
+                    <i class="fas fa-download"></i> Download as CSV
                 </button>
             </div>
         </section>
@@ -286,54 +286,28 @@
     };
 
     // --- DATA FETCHING & PROCESSING ---
-    async function fetchAllPages(url) {
-        let results = [];
-        let page = 1;
-        const maxPages = 10; // Safety limit
-        
-        while (page <= maxPages) {
-            try {
-                const pageUrl = url.includes('?') ? `${url}&page=${page}` : `${url}?page=${page}`;
-                const response = await fetch(pageUrl, { headers: getApiHeaders() });
-                
-                // Check rate limit
-                const remaining = response.headers.get('X-RateLimit-Remaining');
-                const resetTime = response.headers.get('X-RateLimit-Reset');
-                
-                if (response.status === 403) {
-                    if (resetTime) {
-                        const resetDate = new Date(parseInt(resetTime) * 1000);
-                        throw new Error(`GitHub API rate limit exceeded. Please try again after ${resetDate.toLocaleTimeString()}`);
-                    }
-                    throw new Error(`GitHub API error! Status: ${response.status}. Rate limit may be exceeded.`);
-                }
-                
-                if (!response.ok) {
-                    throw new Error(`GitHub API error! Status: ${response.status}`);
-                }
-                
-                const data = await response.json();
-                
-                // Check if we have data
-                if (!Array.isArray(data) || data.length === 0) {
-                    break; // No more pages
-                }
-                
-                results = results.concat(data);
-                
-                // If we got less than 100 items, we're likely on the last page
-                if (data.length < 100) {
-                    break;
-                }
-                
-                page++;
-            } catch (error) {
-                console.error(`Error fetching page ${page}:`, error);
-                throw error;
-            }
+    // Titles and names come from GitHub users, so they must never be read as HTML.
+    const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+    async function fetchPage(url, page) {
+        const response = await fetch(`${url}&page=${page}`, { headers: getApiHeaders() });
+        if (response.status === 403 || response.status === 429) {
+            const reset = response.headers.get('X-RateLimit-Reset');
+            throw new Error('GitHub limits how often this page can ask for data.' +
+                (reset ? ` Try again after ${new Date(reset * 1000).toLocaleTimeString()}.` : ' Try again later.'));
         }
-        
-        return results;
+        if (!response.ok) throw new Error(`GitHub answered with status ${response.status}.`);
+        return { items: await response.json(), link: response.headers.get('Link') || '' };
+    }
+
+    // The first page says how many there are, so the rest can load at the same time.
+    async function fetchAllPages(url) {
+        const maxPages = 10;
+        const first = await fetchPage(url, 1);
+        const last = /[?&]page=(\d+)[^>]*>; rel="last"/.exec(first.link);
+        const count = Math.min(last ? Number(last[1]) : 1, maxPages);
+        const rest = await Promise.all(Array.from({ length: count - 1 }, (_, i) => fetchPage(url, i + 2)));
+        return first.items.concat(...rest.map(r => r.items));
     }
 
     function calculateContributorData(contributions) {
@@ -344,7 +318,8 @@
             if (!item.user || !item.user.login) return;
             
             // For PRs, only count merged ones (already filtered, but double-check)
-            if (item.pull_request && !item.merged_at) return;
+            const isPR = Boolean(item.merged_at);
+            if (item.pull_request && !isPR) return;
             
             const user = item.user.login;
             const avatar = item.user.avatar_url || 'https://github.com/identicons/' + user + '.png';
@@ -374,8 +349,8 @@
                     contributionType = matchedLabel;
                 } else {
                     // Default points: PRs get 5, issues get 2
-                    points = item.pull_request ? 5 : 2;
-                    contributionType = item.pull_request ? 'pull_request' : 'issue';
+                    points = isPR ? 5 : 2;
+                    contributionType = isPR ? 'pull_request' : 'issue';
                 }
             }
             
@@ -430,10 +405,10 @@
                     else if (actualRank === 2) rankHtml = `🥈 ${actualRank}`;
                     else if (actualRank === 3) rankHtml = `🥉 ${actualRank}`;
                 }
-                const contributionListHtml = userData.contributions.map(c => `<li><a href="${c.url}" target="_blank">🔀 ${c.title}</a> - <strong>${c.points} points</strong></li>`).join("");
+                const contributionListHtml = userData.contributions.map(c => `<li><a href="${esc(c.url)}" target="_blank">🔀 ${esc(c.title)}</a> - <strong>${c.points} points</strong></li>`).join("");
                 row.innerHTML = `
                     <td class="rank-cell">${rankHtml}</td>
-                    <td class="contributor-cell"><img class="contributor-avatar" src="${userData.avatar}" alt="${user}'s avatar"><span class="contributor-name">${user}</span></td>
+                    <td class="contributor-cell"><img class="contributor-avatar" src="${esc(userData.avatar)}" alt="${esc(user)}'s avatar"><span class="contributor-name">${esc(user)}</span></td>
                     <td class="prs-cell"><details><summary class="pr-summary">View Contributions (${userData.contributions.length})</summary><ul class="pr-list">${contributionListHtml}</ul></details></td>
                     <td class="points-cell">${userData.total}</td>
                 `;
@@ -588,7 +563,7 @@
                     <tr><td colspan="4" style="text-align: center; padding: 40px;">
                         <div style="font-size: 3rem; margin-bottom: 20px;">⚠️</div>
                         <div style="font-size: 1.2rem; font-weight: 600; color: #dc3545; margin-bottom: 10px;">Error Loading Data</div>
-                        <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 20px;">${error.message}</div>
+                        <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 20px;">${esc(error.message)}</div>
                         <button onclick="sessionStorage.removeItem('${cacheKey}'); location.reload();" 
                                 style="padding: 10px 20px; background: #6C63FF; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px;">
                             Force Retry
@@ -604,7 +579,16 @@
 
     document.addEventListener('DOMContentLoaded', init);
     
-    function downloadExcel() { /* ... your original download function ... */ }
+    function downloadCsv() {
+        const cell = v => { v = String(v); return '"' + (/^[=+@-]/.test(v) ? "'" + v : v).replace(/"/g, '""') + '"'; };
+        const rows = [['Contributor', 'Contributions', 'Points']].concat(
+            contributorsData.map(([name, d]) => [name, d.contributions.length, d.total]));
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+        link.download = 'animateitnow-leaderboard.csv';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }
 </script>
 </body>
 

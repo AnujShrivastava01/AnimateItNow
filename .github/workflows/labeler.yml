@@ -1,11 +1,13 @@
-bug:
-  - '**/*.js'
-
-documentation:
-  - '**/*.md'
-
-github:
-  - '.github/**'
-
-gssoc25:
-  - '**/*'
+name: Label pull requests
+# pull_request_target lets this label pull requests from forks. It never checks out or runs their code.
+on:
+  pull_request_target:
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/labeler@v5

@@ -7,6 +7,7 @@
   <link rel="icon" href="favicon.png" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="design-system.css">
+    <link rel="stylesheet" href="designs.css">
   <link rel="stylesheet" href="feedback.css">
     <script src="site.js"></script>
 </head>
@@ -14,8 +15,7 @@
   <main>
     <section class="ds-hero">
       <div class="container">
-        <span class="ds-eyebrow"><i class="fas fa-comment-dots"></i> Feedback</span>
-        <h1>Help us <span class="gradient-text">improve</span></h1>
+        <h1>Help us improve</h1>
         <p>Your thoughts help us grow AnimateItNow. It only takes a minute.</p>
       </div>
     </section>
@@ -24,18 +24,6 @@
       <div class="container">
         <div class="feedback-container reveal">
           <form class="feedback-form" id="feedbackForm" novalidate>
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="name">Your name</label>
-                <input type="text" id="name" placeholder="Jane Doe" autocomplete="name" required>
-                <div class="error-message" id="nameError">Name is required</div>
-              </div>
-              <div class="form-group">
-                <label for="email">Your email</label>
-                <input type="email" id="email" placeholder="jane@example.com" autocomplete="email" required>
-                <div class="error-message" id="emailError">Please enter a valid email</div>
-              </div>
-            </div>
 
             <div class="form-group">
               <label id="ratingLabel">How was your experience?</label>
@@ -56,21 +44,13 @@
               <div class="error-message" id="feedbackError">Feedback must be at least 10 characters</div>
             </div>
 
-            <button type="submit" class="btn btn-lg">Send feedback <i class="fas fa-paper-plane"></i></button>
+            <p>This opens a public GitHub issue with your feedback filled in, so you can check it before you post.</p>
+            <button type="submit" class="btn btn-lg">Continue on GitHub</button>
           </form>
         </div>
       </div>
     </section>
   </main>
-
-  <div id="popupOverlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
-    <div class="popup">
-      <div class="popup__icon"><i class="fas fa-check"></i></div>
-      <h3 id="popupTitle">Thank you!</h3>
-      <p>Your feedback has been received. It really helps us make AnimateItNow better.</p>
-      <button type="button" class="btn" onclick="closePopup()">Close</button>
-    </div>
-  </div>
 
   <script>
     // === STAR RATING LOGIC ===
@@ -114,33 +94,19 @@
 
     function validateRating(){ if(selectedRating===0){ document.getElementById('ratingError').style.display='block'; return false; } return true; }
 
-    ['name','email','feedback'].forEach(id=>document.getElementById(id).addEventListener('input',()=>validateField(id,10)));
+    document.getElementById('feedback').addEventListener('input',()=>validateField('feedback',10));
 
     feedbackForm.addEventListener('submit',e=>{
       e.preventDefault();
-      const validName=validateField('name');
-      const validEmail=validateField('email');
       const validFeedback=validateField('feedback',10);
       const validRating=validateRating();
-      if(validName && validEmail && validFeedback && validRating) showPopup();
+      if(validFeedback && validRating) AnimateItNow.openIssue('Feedback: '+descriptions[selectedRating], 'Rating: '+selectedRating+' of 5\n\n'+document.getElementById('feedback').value);
       else{
         const firstError=document.querySelector('.error-message[style*="block"]');
         if(firstError) firstError.scrollIntoView({behavior:'smooth', block:'center'});
       }
     });
 
-    function showPopup(){ document.getElementById('popupOverlay').classList.add('show'); document.body.style.overflow='hidden'; }
-
-    function closePopup(){
-      document.getElementById('popupOverlay').classList.remove('show');
-      document.body.style.overflow='auto';
-      feedbackForm.reset();
-      selectedRating=0;
-      updateStars();
-      document.querySelectorAll('.error-message').forEach(e=>e.style.display='none');
-      document.querySelectorAll('.feedback-form input,.feedback-form textarea').forEach(f=>f.classList.remove('error'));
-      starDesc.innerText='Select a rating';
-    }
   </script>
 </body>
 </html>

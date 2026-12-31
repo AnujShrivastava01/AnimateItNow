@@ -60,12 +60,8 @@
     });
   });
 
-  var messages = {
-    login: "Signed in — redirecting…",
-    signup: "Account created — redirecting…",
-    forgot: "Password updated — redirecting to log in…"
-  };
-  var destination = { login: "index.html", signup: "index.html", forgot: "loginpage.html" };
+  // AnimateItNow has no accounts. These pages are form designs to copy, so submitting only shows the finished state.
+  var DONE = "Demo complete. Nothing was sent and no account exists.";
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -81,9 +77,11 @@
     btn.querySelector(".btn__label").hidden = true;
     btn.querySelector(".btn__spin").hidden = false;
     setTimeout(function () {
-      status.textContent = messages[mode];
+      status.textContent = DONE;
       status.classList.add("is-ok");
-      setTimeout(function () { window.location.href = destination[mode]; }, 900);
+      btn.disabled = false;
+      btn.querySelector(".btn__label").hidden = false;
+      btn.querySelector(".btn__spin").hidden = true;
     }, 900);
   });
 })();

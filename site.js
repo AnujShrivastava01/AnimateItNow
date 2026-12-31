@@ -1,7 +1,7 @@
 /**
  * AnimateItNow — shared site chrome.
- * Injects the navbar and footer, owns the light/dark theme, and wires up the
- * scroll helpers (progress bar, back-to-top, reveal-on-scroll) on every page.
+ * Injects the navbar and footer, and owns the site design and the light/dark theme.
+ * Loaded in <head> so both are set before the first paint.
  *
  * Opt-outs (attributes on <body>):
  *   data-no-nav     skip the navbar
@@ -12,6 +12,41 @@
 
   var root = document.documentElement;
   root.classList.add("js");
+
+  /* ---------------- Design ---------------- */
+  var DESIGNS = [
+    { id: "keyframe", name: "Keyframe", font: "Schibsted+Grotesk:wght@400..900" },
+    { id: "cel", name: "Cel", font: "Lilita+One&family=Nunito:wght@400..800" },
+    { id: "cyanotype", name: "Cyanotype", font: "Saira+Condensed:wght@500;600;700&family=Saira:wght@400..700" },
+    { id: "riso", name: "Riso", font: "Dela+Gothic+One&family=Familjen+Grotesk:wght@400..700" },
+    { id: "projector", name: "Projector", font: "Limelight&family=Mulish:wght@400..800" },
+    { id: "kinetic", name: "Kinetic", font: "Archivo:wdth,wght@100..125,400..900" }
+  ];
+  function findDesign(id) { return DESIGNS.filter(function (d) { return d.id === id; })[0]; }
+  /** Fonts load only for designs that are actually shown. */
+  function loadFont(design) {
+    var id = "font-" + design.id;
+    if (document.getElementById(id)) return;
+    var link = document.createElement("link");
+    link.id = id;
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=" + design.font + "&display=swap";
+    document.head.appendChild(link);
+  }
+  function setDesign(id, persist) {
+    var design = findDesign(id) || DESIGNS[0];
+    loadFont(design);
+    root.setAttribute("data-design", design.id);
+    if (persist) { try { localStorage.setItem("design", design.id); } catch (e) {} }
+    document.querySelectorAll("[data-set-design]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-design") === design.id));
+    });
+  }
+  function currentDesign() {
+    var asked = new URLSearchParams(location.search).get("design");
+    if (findDesign(asked)) return asked;
+    try { return localStorage.getItem("design"); } catch (e) { return null; }
+  }
 
   /* ---------------- Theme ---------------- */
   function storedTheme() {
@@ -40,33 +75,32 @@
   }
   // Set as early as possible to avoid a flash of the wrong theme.
   root.setAttribute("data-theme", currentTheme());
+  setDesign(currentDesign(), false);
 
   /* ---------------- Markup ---------------- */
   var NAV_GROUPS = [
-    { label: "Templates", href: "templates.html", match: ["templates.html"] },
-    { label: "Components", href: "components.html", match: ["components.html"] },
-    { label: "Editor", href: "editor.html", match: ["editor.html"] },
+    { label: "Studio", href: "studio.html" },
+    { label: "Components", href: "components.html" },
+    { label: "Templates", href: "templates.html" },
     {
-      label: "Resources",
+      label: "Tools",
       items: [
-        { href: "playground.html", icon: "fa-mouse-pointer", title: "Hover Effects", desc: "Interactive hover playground" },
-        { href: "generator.html", icon: "fa-wand-magic-sparkles", title: "Generator", desc: "Generate animation code" },
-        { href: "documentation.html", icon: "fa-book-open", title: "Documentation", desc: "Guides and API reference" },
-        { href: "blog.html", icon: "fa-pen-nib", title: "Blog", desc: "Tutorials and release notes" },
-        { href: "pomodoro.html", icon: "fa-clock", title: "Pomodoro", desc: "Stay focused while you build" }
+        { href: "editor.html", icon: "fa-code", title: "Editor", desc: "Write HTML, CSS and JS with a live preview" },
+        { href: "playground.html", icon: "fa-arrow-pointer", title: "Hover effects", desc: "Try hover states and copy them" },
+        { href: "generator.html", icon: "fa-sliders", title: "CSS generator", desc: "Shadows, gradients and corners" },
+        { href: "pomodoro.html", icon: "fa-clock", title: "Pomodoro timer", desc: "Focus timer for build sessions" }
       ]
     },
     {
       label: "Community",
       items: [
-        { href: "leaderboard.html", icon: "fa-trophy", title: "Leaderboard", desc: "Top contributors ranked" },
-        { href: "contributors.html", icon: "fa-users", title: "Contributors", desc: "The people behind the project" },
-        { href: "feedback.html", icon: "fa-comment-dots", title: "Feedback", desc: "Tell us what to improve" },
-        { href: "support.html", icon: "fa-life-ring", title: "Support", desc: "Get help from the team" }
+        { href: "contributors.html", icon: "fa-users", title: "Contributors", desc: "Everyone who has written code here" },
+        { href: "leaderboard.html", icon: "fa-trophy", title: "Leaderboard", desc: "Contributors ranked by merged work" },
+        { href: "blog.html", icon: "fa-pen-nib", title: "Blog", desc: "Tutorials and release notes" },
+        { href: "feedback.html", icon: "fa-comment-dots", title: "Feedback", desc: "Tell us what to improve" }
       ]
     },
-    { label: "About", href: "about.html", match: ["about.html"] },
-    { label: "Contact", href: "contact.html", match: ["contact.html"] }
+    { label: "Docs", href: "documentation.html" }
   ];
 
   function pageName() {
@@ -106,46 +140,35 @@
       '<a class="ds-brand" href="index.html" aria-label="AnimateItNow home">' +
       '<img src="images/logo.png" alt="" width="34" height="34"><span>Animate<b>ItNow</b></span></a>' +
       '<nav aria-label="Primary"><ul class="ds-links" id="ds-links">' + links +
-      '<li class="ds-mobile-only ds-mobile-cta"><a class="btn btn-secondary" href="loginpage.html">Log in</a>' +
-      '<a class="btn" href="signup.html">Sign up</a></li>' +
+      '<li class="ds-mobile-only ds-mobile-cta"><a class="btn" href="studio.html">Build a component</a></li>' +
       "</ul></nav>" +
       '<div class="ds-actions">' +
       '<a class="ds-icon-btn" href="https://github.com/AnujShrivastava01/AnimateItNow" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub"><i class="fab fa-github"></i></a>' +
+      '<div class="ds-pick"><button class="ds-icon-btn" id="ds-pick" type="button" aria-label="Change site design" title="Change site design" aria-expanded="false" aria-controls="ds-pick-panel"><i class="fas fa-swatchbook"></i></button>' +
+      '<div class="ds-pick__panel" id="ds-pick-panel" role="group" aria-label="Site design" hidden>' +
+      DESIGNS.map(function (d) {
+        return '<button type="button" data-set-design="' + d.id + '"><span class="ds-swatch" data-design="' + d.id + '"><i></i><i></i><i></i><i></i></span>' + d.name + '<i class="fas fa-check" aria-hidden="true"></i></button>';
+      }).join("") + "</div></div>" +
       '<button class="ds-icon-btn" id="ds-theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme"><i class="fas fa-moon"></i></button>' +
-      '<a class="ds-login" href="loginpage.html">Log in</a>' +
-      '<a class="btn" href="signup.html">Get started</a>' +
+      '<a class="btn" href="studio.html">Build a component</a>' +
       '<button class="ds-icon-btn ds-burger" id="ds-burger" type="button" aria-label="Open menu" aria-controls="ds-links" aria-expanded="false"><i class="fas fa-bars"></i></button>' +
       "</div></div></header>"
     );
   }
 
   function buildFooter() {
-    var year = new Date().getFullYear();
+    function column(title, links) {
+      return "<div><h2>" + title + "</h2><ul>" + links.map(function (l) { return '<li><a href="' + l[0] + '">' + l[1] + "</a></li>"; }).join("") + "</ul></div>";
+    }
     return (
-      '<footer class="ds-footer" id="ds-footer"><div class="container">' +
-      '<div class="ds-newsletter reveal"><div><h3>Stay in the loop</h3>' +
-      "<p>New templates and animation tips, straight to your inbox. No spam.</p></div>" +
-      '<form id="ds-newsletter" novalidate><label class="sr-only" for="ds-email">Email address</label>' +
-      '<input id="ds-email" type="email" placeholder="you@example.com" autocomplete="email" required>' +
-      '<button class="btn" type="submit">Subscribe</button></form></div>' +
-      '<div class="ds-footer__grid">' +
+      '<footer class="ds-footer" id="ds-footer"><div class="container"><div class="ds-footer__grid">' +
       '<div><a class="ds-brand" href="index.html"><img src="images/logo.png" alt="" width="34" height="34"><span>Animate<b>ItNow</b></span></a>' +
-      "<p>Open-source CSS animations, templates and tools — built by a community that loves great motion.</p>" +
-      '<div class="ds-social">' +
-      '<a href="https://github.com/AnujShrivastava01/AnimateItNow" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>' +
-      '<a href="https://www.linkedin.com/in/anujshrivastava1/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>' +
-      '<a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>' +
-      '<a href="https://discord.com" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>' +
-      '<a href="mailto:contact@animateitnow.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div></div>' +
-      '<div><h4>Product</h4><ul><li><a href="templates.html">Templates</a></li><li><a href="components.html">Components</a></li>' +
-      '<li><a href="editor.html">Live editor</a></li><li><a href="playground.html">Hover effects</a></li><li><a href="generator.html">Generator</a></li></ul></div>' +
-      '<div><h4>Resources</h4><ul><li><a href="documentation.html">Documentation</a></li><li><a href="blog.html">Blog</a></li>' +
-      '<li><a href="support.html">Support</a></li><li><a href="feedback.html">Feedback</a></li><li><a href="sitemap.html">Sitemap</a></li></ul></div>' +
-      '<div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contributors.html">Contributors</a></li>' +
-      '<li><a href="leaderboard.html">Leaderboard</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></div>' +
-      "</div>" +
-      '<div class="ds-footer__bar"><p>© ' + year + " AnimateItNow. Made with care by Anuj and contributors.</p>" +
-      '<nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="privacyPolicy.html">Terms</a><a href="sitemap.html">Sitemap</a></nav></div>' +
+      "<p>Animated web components you can describe, adjust and copy. Free under the MIT license.</p></div>" +
+      column("Build", [["studio.html", "Studio"], ["components.html", "Components"], ["templates.html", "Templates"], ["editor.html", "Editor"], ["generator.html", "CSS generator"]]) +
+      column("Learn", [["documentation.html", "Documentation"], ["blog.html", "Blog"], ["support.html", "Support"], ["sitemap.html", "Sitemap"]]) +
+      column("Project", [["https://github.com/AnujShrivastava01/AnimateItNow", "GitHub"], ["contributors.html", "Contributors"], ["about.html", "About"], ["contact.html", "Contact"]]) +
+      '</div><div class="ds-footer__bar"><p>© ' + new Date().getFullYear() + " Anuj Shrivastava and contributors</p>" +
+      '<nav aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="privacyPolicy.html">Privacy summary</a></nav></div>' +
       "</div></footer>"
     );
   }
@@ -171,11 +194,7 @@
       body.appendChild(holder.firstChild);
     }
 
-    // Scroll progress + back-to-top
-    var bar = document.createElement("div");
-    bar.className = "ds-progress";
-    bar.setAttribute("aria-hidden", "true");
-    body.appendChild(bar);
+    // Back to top
     var top = document.createElement("button");
     top.className = "ds-top";
     top.type = "button";
@@ -195,8 +214,6 @@
       var y = window.scrollY || root.scrollTop;
       if (nav) nav.classList.toggle("is-scrolled", y > 8);
       top.classList.toggle("is-visible", y > 480);
-      var h = root.scrollHeight - root.clientHeight;
-      bar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
       ticking = false;
     }
     window.addEventListener("scroll", function () {
@@ -205,8 +222,8 @@
     onScroll();
 
     initNav(nav);
-    initNewsletter();
-    initReveal();
+    initPicker();
+    setDesign(root.getAttribute("data-design"), false);
 
     applyTheme(currentTheme(), false);
     document.addEventListener("click", function (e) {
@@ -265,38 +282,35 @@
     window.addEventListener("resize", function () { if (window.innerWidth > 1060) setMenu(false); });
   }
 
-  function initNewsletter() {
-    var form = document.getElementById("ds-newsletter");
-    if (!form) return;
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var input = form.querySelector("input");
-      if (!input.value || !input.checkValidity()) {
-        input.focus();
-        input.style.borderColor = "#f87171";
-        return;
-      }
-      form.innerHTML = '<span class="ds-newsletter__ok"><i class="fas fa-circle-check"></i> Thanks — you\'re on the list!</span>';
+  function initPicker() {
+    var btn = document.getElementById("ds-pick"), panel = document.getElementById("ds-pick-panel");
+    document.addEventListener("click", function (e) {
+      var choice = e.target.closest("[data-set-design]");
+      if (choice) setDesign(choice.getAttribute("data-set-design"), true);
+    });
+    if (!btn) return;
+    function toggle(open) { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); }
+    btn.addEventListener("click", function () { toggle(panel.hidden); });
+    document.addEventListener("click", function (e) { if (!btn.parentElement.contains(e.target)) toggle(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) { toggle(false); btn.focus(); }
     });
   }
 
-  function initReveal() {
-    var items = document.querySelectorAll(".reveal");
-    if (!items.length) return;
-    if (!("IntersectionObserver" in window)) {
-      items.forEach(function (el) { el.classList.add("is-in"); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    items.forEach(function (el) { io.observe(el); });
+  /** The site has no server, so messages become GitHub issues the sender reviews and posts. */
+  function openIssue(title, body) {
+    var url = "https://github.com/AnujShrivastava01/AnimateItNow/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+    window.open(url, "_blank", "noopener");
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
   else mount();
 
-  window.AnimateItNow = { setTheme: function (t) { applyTheme(t === "dark" ? "dark" : "light", true); } };
+  window.AnimateItNow = {
+    setTheme: function (t) { applyTheme(t === "dark" ? "dark" : "light", true); },
+    setDesign: function (id) { setDesign(id, true); },
+    designs: DESIGNS,
+    loadFont: loadFont,
+    openIssue: openIssue
+  };
 })();

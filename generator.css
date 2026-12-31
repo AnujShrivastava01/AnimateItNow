@@ -8,7 +8,7 @@
 .control-panel h2 i, .preview-container h3 i, .code-container h3 i { color: var(--primary); }
 .control-group { padding-top: 24px; border-top: 1px solid var(--border); display: grid; gap: 14px; }
 .control-panel h2 + .control-group { padding-top: 0; border-top: 0; }
-.control-group h3 { margin: 0 0 4px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+.control-group h3 { margin: 0 0 4px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; color: var(--text-muted); }
 .input-row { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 14px; }
 .input-row label { font: 500 0.9rem var(--font-sans); color: var(--text); }
 .input-row span { text-align: right; font: 500 0.82rem var(--font-mono); color: var(--primary); }
@@ -28,7 +28,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; background: #
 .code-container { padding: 24px; display: grid; gap: 16px; }
 .code-container pre { margin: 0; padding: 18px 20px; overflow-x: auto; background: #0d1020; border: 1px solid #20254a; border-radius: var(--radius); }
 .code-container code { font: 500 0.84rem/1.7 var(--font-mono); color: #d7dcf5; background: none; border: 0; padding: 0; white-space: pre; }
-#copy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 20px; font: 600 0.92rem var(--font-sans); color: #fff; background: var(--grad-brand); border: 0; border-radius: var(--radius-full); cursor: pointer; box-shadow: var(--shadow-glow); transition: var(--transition); }
+#copy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 20px; font: 600 0.92rem var(--font-sans); color: var(--on-primary); background: var(--grad-brand); border: 0; border-radius: var(--radius-full); cursor: pointer; box-shadow: var(--shadow-glow); transition: var(--transition); }
 #copy-btn:hover { transform: translateY(-2px); }
 #copy-btn.copied { background: linear-gradient(135deg, #10b981, #059669); }
 

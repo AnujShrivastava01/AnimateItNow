@@ -1,203 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Component Documentation | AnimateItNow</title>
-    <meta name="description" content="Interactive component documentation with live examples, code snippets, and best practices">
-    
-    <!-- 📦 Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- 💻 Prism.js for syntax highlighting -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
-    <link rel="stylesheet" href="components.css">
-    
-    <!-- 📱 PWA Meta Tags -->
-    <meta name="theme-color" content="#ff6b6b">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="AnimateItNow">
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" href="images/logo.png">
-    <link rel="stylesheet" href="design-system.css">
-    <link rel="stylesheet" href="tools.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animated component library | AnimateItNow</title>
+    <meta name="description" content="Free animated buttons, loaders, cards, text, inputs, navigation and backgrounds. Try each one live, then copy the code." />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="design-system.css" />
+    <link rel="stylesheet" href="designs.css" />
+    <link rel="stylesheet" href="stage.css" />
+    <link rel="stylesheet" href="library.css" />
     <script src="site.js"></script>
-</head>
-
-<body data-theme="light">
-    <!-- Progress Bar -->
-
-
-    
-
-
-    <!-- 📄 Main Content -->
-    <main class="main-content">
-        <!-- 📋 Header Section -->
-        <section class="hero">
-            <div class="container">
-                <span class="ds-eyebrow"><i class="fas fa-cube"></i> Components</span>
-                <h1 class="docs-title">Component <span class="gradient-text">documentation</span></h1>
-                <p class="docs-subtitle">
-                    Interactive showcase of reusable UI components with live examples, 
-                    code snippets, and implementation guides
-                </p>
-            </div>
-        </section>
-
-        <!-- 🔍 Search and Filter Section -->
-        <section class="search-filter-section">
-            <div class="container">
-                <div class="search-container">
-                    <div class="search-input-wrapper">
-                        <i class="fas fa-search search-icon"></i>
-                        <input 
-                            type="text" 
-                            id="searchInput" 
-                            placeholder="Search components, categories, or features..."
-                            aria-label="Search components"
-                        >
-                        <button id="clearSearch" class="clear-btn" aria-label="Clear search">
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="filter-container">
-                    <div class="filter-group">
-                        <label class="filter-label">Category:</label>
-                        <div class="filter-buttons" id="categoryFilters">
-                            <button class="filter-btn active" data-category="all">All</button>
-                            <button class="filter-btn" data-category="navigation">Navigation</button>
-                            <button class="filter-btn" data-category="buttons">Buttons</button>
-                            <button class="filter-btn" data-category="cards">Cards</button>
-                            <button class="filter-btn" data-category="forms">Forms</button>
-                            <button class="filter-btn" data-category="animations">Animations</button>
-                            <button class="filter-btn" data-category="layouts">Layouts</button>
-                            <button class="filter-btn" data-category="effects">Effects</button>
-                        </div>
-                    </div>
-
-                    <div class="filter-group">
-                        <label class="filter-label">Complexity:</label>
-                        <div class="filter-buttons" id="complexityFilters">
-                            <button class="filter-btn active" data-complexity="all">All</button>
-                            <button class="filter-btn" data-complexity="beginner">Beginner</button>
-                            <button class="filter-btn" data-complexity="intermediate">Intermediate</button>
-                            <button class="filter-btn" data-complexity="advanced">Advanced</button>
-                        </div>
-                    </div>
-
-                    <div class="view-toggle">
-                        <button id="gridView" class="view-btn active" aria-label="Grid view">
-                            <i class="fas fa-th"></i>
-                        </button>
-                        <button id="listView" class="view-btn" aria-label="List view">
-                            <i class="fas fa-list"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 🧩 Components Grid -->
-        <section class="components-section">
-            <div class="container">
-                <div class="components-grid" id="componentsGrid">
-                    <!-- Components will be dynamically loaded here -->
-                </div>
-
-                <!-- 🚫 No Results Message -->
-                <div class="no-results" id="noResults" style="display: none;">
-                    <i class="fas fa-search"></i>
-                    <h3>No components found</h3>
-                    <p>Try adjusting your search terms or filters</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 🪟 Component Detail Modal -->
-        <div class="modal-overlay" id="componentModal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2 id="modalTitle">Component Details</h2>
-                    <button class="modal-close" id="modalClose" aria-label="Close modal">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-                
-                <div class="modal-body">
-                    <div class="modal-tabs">
-                        <button class="tab-btn active" data-tab="preview">Preview</button>
-                        <button class="tab-btn" data-tab="code">Code</button>
-                        <button class="tab-btn" data-tab="usage">Usage</button>
-                        <button class="tab-btn" data-tab="customization">Customization</button>
-                    </div>
-
-                    <div class="tab-content">
-                        <div class="tab-pane active" id="previewTab">
-                            <div class="component-preview" id="componentPreview">
-                                <!-- Live component preview -->
-                            </div>
-                        </div>
-
-                        <div class="tab-pane" id="codeTab">
-                            <div class="code-section">
-                                <div class="code-header">
-                                    <span class="code-language">HTML</span>
-                                    <button class="copy-code-btn" data-code-type="html">
-                                        <i class="fas fa-copy"></i>
-                                        Copy HTML
-                                    </button>
-                                </div>
-                                <pre><code class="language-html" id="htmlCode"></code></pre>
-                            </div>
-
-                            <div class="code-section">
-                                <div class="code-header">
-                                    <span class="code-language">CSS</span>
-                                    <button class="copy-code-btn" data-code-type="css">
-                                        <i class="fas fa-copy"></i>
-                                        Copy CSS
-                                    </button>
-                                </div>
-                                <pre><code class="language-css" id="cssCode"></code></pre>
-                            </div>
-
-                            <div class="code-section" id="jsCodeSection" style="display: none;">
-                                <div class="code-header">
-                                    <span class="code-language">JavaScript</span>
-                                    <button class="copy-code-btn" data-code-type="js">
-                                        <i class="fas fa-copy"></i>
-                                        Copy JS
-                                    </button>
-                                </div>
-                                <pre><code class="language-javascript" id="jsCode"></code></pre>
-                            </div>
-                        </div>
-
-                        <div class="tab-pane" id="usageTab">
-                            <div class="usage-content" id="usageContent">
-                                <!-- Usage examples and best practices -->
-                            </div>
-                        </div>
-
-                        <div class="tab-pane" id="customizationTab">
-                            <div class="customization-content" id="customizationContent">
-                                <!-- Customization options and variables -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  </head>
+  <body>
+    <main id="main">
+      <section class="ds-hero">
+        <div class="container">
+          <h1>Component library</h1>
+          <p>Every tile is live, so try it here. Open one in the studio to change its colours, timing and text.</p>
         </div>
+      </section>
+      <div class="lib__bar">
+        <div class="container">
+          <input type="search" id="search" placeholder="Search, for example “loader” or “3d”" aria-label="Search components" autocomplete="off" />
+          <div class="lib__cats" id="cats" role="group" aria-label="Category"></div>
+        </div>
+      </div>
+      <section class="container lib" aria-label="Components">
+        <p class="lib__count" id="count" role="status"></p>
+        <div class="lib__grid" id="grid"></div>
+      </section>
     </main>
-
-    <!-- 🦶 Footer -->
-
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
-    <script src="components.js"></script>
-</body>
+    <script src="registry/components.js"></script>
+    <script src="engine.js"></script>
+    <script src="stage.js"></script>
+    <script src="library.js"></script>
+  </body>
 </html>

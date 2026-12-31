@@ -1,0 +1,9 @@
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: "**/*.md"
+github:
+  - changed-files:
+      - any-glob-to-any-file: ".github/**"
+components:
+  - changed-files:
+      - any-glob-to-any-file: "registry/**"

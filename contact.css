@@ -4,7 +4,7 @@
 .contact__info { display: grid; gap: 14px; }
 .info-card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); transition: var(--transition); }
 .info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--border-strong); color: var(--text); }
-.info-card__icon { flex: none; width: 48px; height: 48px; display: grid; place-items: center; font-size: 1.1rem; color: #fff; background: var(--grad-brand); border-radius: 14px; }
+.info-card__icon { flex: none; width: 48px; height: 48px; display: grid; place-items: center; font-size: 1.1rem; color: var(--on-primary); background: var(--grad-brand); border-radius: 14px; }
 .info-card__icon--cyan { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
 .info-card__icon--pink { background: linear-gradient(135deg, #f472b6, #e11d48); }
 .info-card strong { display: block; font-size: 1rem; }

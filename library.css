@@ -1,0 +1,17 @@
+/* Component library page. */
+.lib__bar { position: sticky; top: var(--header-height); z-index: 20; padding: 14px 0; background: var(--bg); border-block: 1px solid var(--border); }
+.lib__bar .container { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.lib__bar input { flex: 1 1 260px; min-width: 0; padding: 10px 14px; font-size: 1rem; border: var(--line) solid var(--border-strong); border-radius: var(--radius); }
+.lib__cats { display: flex; flex-wrap: wrap; gap: 4px; }
+.lib__cats button { padding: 8px 12px; font: 600 0.95rem var(--font-sans); color: var(--text); background: none; border: 0; border-radius: var(--btn-radius); cursor: pointer; }
+.lib__cats button:hover { background: var(--bg-tertiary); }
+.lib__cats button[aria-pressed="true"] { color: var(--on-primary); background: var(--primary); }
+.lib { padding-block: 24px 88px; }
+.lib__count { margin: 0 0 18px; }
+.lib__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 22px; }
+.lib__empty { grid-column: 1 / -1; padding: 40px 0; }
+.lib__empty .btn { margin-top: 8px; }
+@media (max-width: 700px) {
+  .lib__bar { position: static; }
+  .lib__cats { flex-wrap: nowrap; overflow-x: auto; margin-inline: -24px; padding-inline: 24px; }
+}

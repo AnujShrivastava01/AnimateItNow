@@ -3,264 +3,114 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AnimateItNow — CSS Animation Templates &amp; Effects</title>
-    <meta name="description" content="A free, open-source library of CSS animation templates, components and tools. Copy, paste and ship beautiful motion in minutes." />
+    <title>AnimateItNow: describe the motion, copy the code</title>
+    <meta name="description" content="Free, open-source animated web components. Describe one in a sentence, adjust it on a keyframe timeline, and copy it as HTML, CSS or React." />
+    <meta property="og:title" content="AnimateItNow" />
+    <meta property="og:description" content="Describe the motion. Copy the code. Open-source animated components for the web." />
+    <meta property="og:type" content="website" />
     <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="manifest" href="manifest.json" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="design-system.css" />
+    <link rel="stylesheet" href="designs.css" />
+    <link rel="stylesheet" href="stage.css" />
     <link rel="stylesheet" href="index.css" />
     <script src="site.js"></script>
   </head>
-
   <body>
     <main id="main">
-      <!-- Hero -->
       <section class="hero">
-        <div class="hero__glow" aria-hidden="true"></div>
-        <div class="hero__grid" aria-hidden="true"></div>
-        <div class="container hero__inner">
+        <div class="container hero__in">
           <div class="hero__copy">
-            <a class="ds-eyebrow hero__badge" href="https://github.com/AnujShrivastava01/AnimateItNow" target="_blank" rel="noopener">
-              <span class="dot"></span> Free &amp; open source · MIT licensed <i class="fas fa-arrow-right"></i>
-            </a>
-            <h1>Ship beautiful <span class="gradient-text">CSS animations</span> in minutes</h1>
-            <p class="hero__lead">
-              A curated library of animation templates, components and tools. Preview them live, tweak them in the editor, and copy production-ready code straight into your project.
-            </p>
-            <div class="hero__cta">
-              <a href="templates.html" class="btn btn-lg">Explore templates <i class="fas fa-arrow-right"></i></a>
-              <a href="editor.html" class="btn btn-lg btn-secondary"><i class="fas fa-code"></i> Open the editor</a>
+            <h1><span>Describe the motion.</span> <span>Copy the code.</span></h1>
+            <p class="hero__lead">Say what you want in a sentence. Get a working animated component, scrub through its keyframes, and paste it into your project.</p>
+          </div>
+          <form class="hero__form" id="heroForm">
+            <label class="sr-only" for="heroPrompt">Describe a component</label>
+            <div class="hero__field">
+              <input id="heroPrompt" type="text" maxlength="300" autocomplete="off" placeholder="a slow wave loader in teal" />
+              <button class="btn" type="submit">Build it</button>
             </div>
-            <ul class="hero__meta">
-              <li><i class="fas fa-circle-check"></i> No sign-up needed</li>
-              <li><i class="fas fa-circle-check"></i> Zero dependencies</li>
-              <li><i class="fas fa-circle-check"></i> Fully responsive</li>
-            </ul>
-          </div>
-
-          <div class="hero__visual" aria-hidden="true">
-            <div class="window">
-              <div class="window__bar">
-                <span></span><span></span><span></span>
-                <em>pulse-button.css</em>
-              </div>
-              <div class="window__body">
-                <pre class="code"><code><span class="c-k">.btn</span> {
-  <span class="c-p">animation</span>: <span class="c-v">pulse</span> <span class="c-n">2s</span> ease-in-out infinite;
-}
-
-<span class="c-k">@keyframes</span> <span class="c-v">pulse</span> {
-  <span class="c-n">0%</span>, <span class="c-n">100%</span> { <span class="c-p">transform</span>: <span class="c-v">scale(1)</span>; }
-  <span class="c-n">50%</span>      { <span class="c-p">transform</span>: <span class="c-v">scale(1.08)</span>; }
-}</code></pre>
-                <div class="stage">
-                  <div class="stage__item"><span class="demo-spinner"></span></div>
-                  <div class="stage__item"><span class="demo-pulse">Click me</span></div>
-                  <div class="stage__item"><span class="demo-bars"><i></i><i></i><i></i><i></i></span></div>
-                </div>
-              </div>
-            </div>
-            <div class="float float--a"><i class="fas fa-bolt"></i> 60 fps</div>
-            <div class="float float--b"><i class="fas fa-copy"></i> Copy &amp; paste</div>
+            <div class="hero__try" id="heroTry"></div>
+            <p class="hero__status" id="heroStatus" role="status"></p>
+          </form>
+          <div class="stagebox">
+            <div class="stagebox__view" id="heroStage"></div>
+            <div id="heroTimeline"></div>
           </div>
         </div>
       </section>
 
-      <!-- Stats -->
-      <section class="stats" aria-label="At a glance">
-        <div class="container stats__row">
-          <div class="stat reveal"><strong>30+</strong><span>Ready-made templates</span></div>
-          <div class="stat reveal" style="--d:80ms"><strong>0 KB</strong><span>JavaScript required</span></div>
-          <div class="stat reveal" style="--d:160ms"><strong>100%</strong><span>Free for commercial use</span></div>
-          <div class="stat reveal" style="--d:240ms"><strong>Open</strong><span>Community maintained</span></div>
-        </div>
-      </section>
-
-      <!-- Features -->
-      <section class="section" id="features">
+      <section class="band">
         <div class="container">
-          <header class="section__head reveal">
-            <span class="kicker">Why AnimateItNow</span>
-            <h2>Everything you need to add motion with confidence</h2>
-            <p>Thoughtfully designed building blocks that look great, perform well and are simple to customise.</p>
+          <header class="band__head">
+            <h2><span id="total">43</span> components, all live</h2>
+            <p>Buttons, loaders, cards, text, inputs, navigation, feedback and backgrounds. Each one works with a keyboard and stays still for people who ask for less motion.</p>
           </header>
+          <div class="picks" id="picks"></div>
+          <a class="btn btn-secondary" href="components.html">See the whole library</a>
+        </div>
+      </section>
 
-          <div class="bento">
-            <article class="card card--wide reveal">
-              <div class="card__icon"><i class="fas fa-palette"></i></div>
-              <h3>Beautiful templates</h3>
-              <p>Handcrafted navigation bars, cards, forms, loaders and landing pages — every one designed to make your site stand out.</p>
-              <div class="chips"><span>Navigation</span><span>Buttons</span><span>Cards</span><span>Forms</span><span>Landing pages</span></div>
-            </article>
-            <article class="card reveal" style="--d:80ms">
-              <div class="card__icon card__icon--cyan"><i class="fas fa-code"></i></div>
-              <h3>Copy-paste ready</h3>
-              <p>Clean HTML, CSS and JS snippets that drop into any stack — no build step, no lock-in.</p>
-            </article>
-            <article class="card reveal">
-              <div class="card__icon card__icon--pink"><i class="fas fa-users"></i></div>
-              <h3>Community driven</h3>
-              <p>Built in the open by developers who share and improve each other's work.</p>
-            </article>
-            <article class="card reveal" style="--d:80ms">
-              <div class="card__icon card__icon--amber"><i class="fas fa-mobile-screen"></i></div>
-              <h3>Fully responsive</h3>
-              <p>Every animation adapts gracefully from phones to ultra-wide displays.</p>
-            </article>
-            <article class="card reveal" style="--d:160ms">
-              <div class="card__icon card__icon--green"><i class="fas fa-gauge-high"></i></div>
-              <h3>Lightweight</h3>
-              <p>GPU-friendly transforms and opacity keep everything silky smooth.</p>
-            </article>
+      <section class="band band--tint" id="designs">
+        <div class="container">
+          <header class="band__head">
+            <h2>One site, six designs</h2>
+            <p>Pick one and the whole site changes, light and dark. They share the same markup, so they double as a worked example of theming with CSS variables.</p>
+          </header>
+          <div class="looks" id="looks"></div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container out">
+          <header class="band__head">
+            <h2>Leave with code you can own</h2>
+            <p>No package to install and nothing to keep up to date. Take plain HTML and CSS, a React component, or a prompt your coding agent can follow.</p>
+            <a class="btn btn-secondary" href="studio.html">Open the studio</a>
+          </header>
+          <div class="out__code">
+            <div class="out__tabs" id="outTabs" role="group" aria-label="Format"></div>
+            <pre id="outCode" tabindex="0"></pre>
           </div>
         </div>
       </section>
 
-      <!-- Templates -->
-      <section class="section section--tint" id="templates">
+      <section class="band band--tint" id="community">
         <div class="container">
-          <header class="section__head reveal">
-            <span class="kicker">Popular templates</span>
-            <h2>Start from something great</h2>
-            <p>A taste of what the community loves most. Open any template to see it live and grab the code.</p>
+          <header class="band__head">
+            <h2><span id="peopleCount">180+</span> people built this</h2>
+            <p id="peopleText">Students, first-time contributors and working engineers have all shipped code here.</p>
           </header>
-
-          <div class="tpl-grid">
-            <a class="tpl reveal" href="templates/LoadingSpinner.html">
-              <div class="tpl__preview tpl__preview--a"><span class="demo-spinner demo-spinner--lg"></span></div>
-              <div class="tpl__body">
-                <h3>Loading spinners</h3>
-                <p>10+ creative loaders that make waiting feel faster.</p>
-                <span class="tpl__link">View template <i class="fas fa-arrow-right"></i></span>
-              </div>
-            </a>
-            <a class="tpl reveal" style="--d:80ms" href="playground.html">
-              <div class="tpl__preview tpl__preview--b"><span class="demo-hover">Hover me</span></div>
-              <div class="tpl__body">
-                <h3>Hover effects</h3>
-                <p>Interactive hover animations for buttons, cards and images.</p>
-                <span class="tpl__link">Open playground <i class="fas fa-arrow-right"></i></span>
-              </div>
-            </a>
-            <a class="tpl reveal" style="--d:160ms" href="templates/scrollingAnimations.html">
-              <div class="tpl__preview tpl__preview--c"><span class="demo-bars demo-bars--lg"><i></i><i></i><i></i><i></i><i></i></span></div>
-              <div class="tpl__body">
-                <h3>Scroll animations</h3>
-                <p>Reveal content with elegant, scroll-triggered motion.</p>
-                <span class="tpl__link">View template <i class="fas fa-arrow-right"></i></span>
-              </div>
-            </a>
-          </div>
-          <div class="center reveal"><a href="templates.html" class="btn btn-secondary">Browse all templates <i class="fas fa-arrow-right"></i></a></div>
-        </div>
-      </section>
-
-      <!-- How it works -->
-      <section class="section" id="how-it-works">
-        <div class="container">
-          <header class="section__head reveal">
-            <span class="kicker">How it works</span>
-            <h2>From idea to animated in three steps</h2>
-          </header>
-          <ol class="steps">
-            <li class="step reveal">
-              <span class="step__n">1</span>
-              <h3>Browse</h3>
-              <p>Explore the collection and preview templates live in your browser.</p>
-            </li>
-            <li class="step reveal" style="--d:100ms">
-              <span class="step__n">2</span>
-              <h3>Copy</h3>
-              <p>Grab the HTML, CSS and JavaScript with a single click.</p>
-            </li>
-            <li class="step reveal" style="--d:200ms">
-              <span class="step__n">3</span>
-              <h3>Ship</h3>
-              <p>Paste it into your project and customise it to match your brand.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- Testimonials -->
-      <section class="section section--tint" id="testimonials">
-        <div class="container">
-          <header class="section__head reveal">
-            <span class="kicker">Loved by developers</span>
-            <h2>What our community says</h2>
-            <p>Designers and engineers using AnimateItNow to bring their interfaces to life.</p>
-          </header>
-          <div class="quotes">
-            <figure class="quote reveal">
-              <blockquote>“AnimateItNow transformed my full stack projects, making them dynamic and engaging. Integrating it was effortless and truly enhanced the user experience.”</blockquote>
-              <figcaption><img src="images/amn.jpg" alt="" /><span><strong>Aman Singh</strong>Full Stack Developer</span></figcaption>
-            </figure>
-            <figure class="quote reveal" style="--d:80ms">
-              <blockquote>“As a UI/UX designer, I love how AnimateItNow bridges the gap between design and development. The animations are smooth, professional, and exactly what modern websites need.”</blockquote>
-              <figcaption><img src="images/img2.jpg" alt="" /><span><strong>Sarah Chen</strong>UI/UX Designer</span></figcaption>
-            </figure>
-            <figure class="quote reveal" style="--d:160ms">
-              <blockquote>“The variety of animations and the ease of implementation is incredible. My clients are always impressed with the interactive elements I can now add to their websites.”</blockquote>
-              <figcaption><img src="images/img3.jpg" alt="" /><span><strong>Marcus Johnson</strong>Freelance Developer</span></figcaption>
-            </figure>
-            <figure class="quote reveal">
-              <blockquote>“AnimateItNow saved me countless hours of development time. The ready-to-use templates are perfect for rapid prototyping and production projects alike.”</blockquote>
-              <figcaption><img src="images/img4.jpg" alt="" /><span><strong>Priya Sharma</strong>Frontend Lead</span></figcaption>
-            </figure>
-            <figure class="quote reveal" style="--d:80ms">
-              <blockquote>“The community-driven approach and open-source nature makes this platform amazing. Contributing new animations and seeing them used by others is incredibly rewarding.”</blockquote>
-              <figcaption><img src="images/img5.jpg" alt="" /><span><strong>David Rodriguez</strong>Open Source Contributor</span></figcaption>
-            </figure>
+          <ul class="faces" id="faces"></ul>
+          <div class="join">
+            <h3>Add your own component</h3>
+            <ol>
+              <li>Write one entry in <code>registry/components.js</code>.</li>
+              <li>Run <code>npm test</code> to check contrast, scoping and reduced motion.</li>
+              <li>Open a pull request. The library, the studio and this page pick it up on merge.</li>
+            </ol>
+            <a class="btn" href="https://github.com/AnujShrivastava01/AnimateItNow/blob/main/CONTRIBUTING.md">Read the contributing guide</a>
           </div>
         </div>
       </section>
 
-      <!-- FAQ -->
-      <section class="section" id="faq-section">
-        <div class="container container--narrow">
-          <header class="section__head reveal">
-            <span class="kicker">FAQ</span>
-            <h2>Frequently asked questions</h2>
-            <p>Can't find what you need? <a href="contact.html">Get in touch</a>.</p>
-          </header>
-          <div class="faq reveal">
-            <details open>
-              <summary>How can I contribute to AnimateItNow?</summary>
-              <p>Fork our repository on GitHub, add your unique animations or improvements, and submit a pull request. All skill levels are welcome!</p>
-            </details>
-            <details>
-              <summary>Are the animations responsive?</summary>
-              <p>Yes. Every animation is designed to be fully responsive and work on all device sizes.</p>
-            </details>
-            <details>
-              <summary>Do I need prior experience in animation?</summary>
-              <p>No prior experience is needed. Templates are ready to use, and the editor and documentation make it easy to learn as you go.</p>
-            </details>
-            <details>
-              <summary>Can I use these animations in commercial projects?</summary>
-              <p>Absolutely. Everything is open source under the MIT license and free to use in personal and commercial projects.</p>
-            </details>
-            <details>
-              <summary>How often are new templates added?</summary>
-              <p>New templates are added regularly by our community of contributors. Check back often for fresh animations.</p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <!-- CTA -->
-      <section class="cta-wrap">
-        <div class="container">
-          <div class="cta reveal">
-            <h2>Ready to bring your website to life?</h2>
-            <p>Join the community and start creating stunning animations with AnimateItNow today.</p>
-            <div class="cta__buttons">
-              <a href="signup.html" class="btn btn-lg btn--white">Get started free</a>
-              <a href="templates.html" class="btn btn-lg btn--glass">Browse templates</a>
-            </div>
+      <section class="band">
+        <div class="container out">
+          <header class="band__head"><h2>Questions</h2></header>
+          <div class="faq">
+            <details open><summary>Does the prompt box use AI?</summary><p>By default it matches your words to the component library in your browser, which is free and works offline. In the studio you can switch to Claude and use your own API key to have something new written from scratch.</p></details>
+            <details><summary>Where does my API key go?</summary><p>From your browser straight to Anthropic. This site has no server, does not store the key, and forgets it when you close the page.</p></details>
+            <details><summary>Can I use the components at work?</summary><p>Yes. Everything is under the MIT license, including for commercial projects.</p></details>
+            <details><summary>Do I need a framework?</summary><p>No. Components are plain HTML and CSS, with a few lines of JavaScript where the interaction needs it. The studio can also give you a React version.</p></details>
           </div>
         </div>
       </section>
     </main>
+    <script src="registry/components.js"></script>
+    <script src="engine.js"></script>
+    <script src="stage.js"></script>
+    <script src="data/project.js"></script>
+    <script src="home.js"></script>
   </body>
 </html>

@@ -1,84 +1,48 @@
-## Contributing Guidelines
+# Contributing to AnimateItNow
 
-Thank you for considering contributing to this project! We're excited to collaborate with you. Please follow the steps below to get started:
+New components, bug fixes, accessibility improvements and docs are all welcome. If this is your first pull request, adding a component is a good place to start: it is one entry in one file.
 
----
+## Set up
 
-## Getting Started
+```bash
+git clone https://github.com/YOUR_USERNAME/AnimateItNow.git
+cd AnimateItNow
+git checkout -b my-change
+python -m http.server 8000
+```
 
-# Areas YOU can Contribute to:
+Open <http://localhost:8000>. There is no build step and nothing to install. The tests need Node 22 or later.
 
-- Add new components or animation.
-- Enhance guides and documentation.
-- Report or resolve bugs and issues.
-- Improve the UI/UX.
-- Optimize or Refactor the existing code.
-- Any other meaningful change or addition.
+## Add a component
 
-# How to Contribute (Step-by-Step)
+Add one `add(...)` entry to [`registry/components.js`](registry/components.js):
 
-1. *Fork the repository*
+```js
+add("pulse-dot", "Pulse dot", "Feedback", "A dot that breathes slowly.",
+  ["pulse", "dot", "breathe"],                      // words people might type in the prompt box
+  { label: "Online", speed: 1.6, radius: 999 },     // defaults for the studio controls
+  '<span class="&" role="status" aria-label="{{label}}"></span>',
+  `
+& { width: calc(16px * var(--scale)); aspect-ratio: 1; background: var(--c); border-radius: var(--radius); animation: ain-pulse-dot var(--speed) ease-in-out infinite; }
+@keyframes ain-pulse-dot { 50% { transform: scale(1.4); } }`);
+```
 
-Head to the Github repository and hit the *fork* button on the top-right corner.
+The library, the studio and the prompt box pick it up from there.
 
+- `&` is the component's own class. Start every selector with it.
+- Start keyframe names with `ain-`.
+- Use the variables, not fixed values: `--c` main colour, `--on` text on it, `--c2` second colour, `--ink` text, `--paper` surface, `--speed`, `--radius`, `--scale`.
+- Use CSS first. If you need JavaScript, pass it as the last argument. It receives `root` and must stay inside it.
+- Make it work with a keyboard. Reduced motion is handled for you.
 
-2.*Clone your fork*:
+Run `npm test`. It checks all of this and names what to fix.
 
-Open your terminal and run the following command:
+## Change the site
 
-bash
-git clone https://github.com/YOUR_USERNAME/AnimateItNow.git 
+Pages take their colours, type and shapes from the tokens in [`designs.css`](designs.css). Check your change in at least two designs, light and dark, and at phone width. The tests check the contrast of every palette.
 
+## Open a pull request
 
+Push your branch to your fork and open a pull request against `main`. Say what changed and why, and add a screenshot or short recording if it is visible. Keep each pull request to one change.
 
-3. *Create a new branch*
-
-bash
-git checkout -b your-feature-name
-
-
-
-4. *Make your changes*
-
-Add new features, fix bugs, enhance the UI, just start with small issues if you are a beginner.
-
-
-5. *Commit and push your changes*
-
-bash
-git add .
-
-git commit -m "Add meaningful commit message"
-
-git push origin your-feature-name
-
-
-
-6. *Open a Pull Request(PR)*
-
-Go to your forked repo on GitHub.
-Click the “Compare & pull request” button.
-Add a title and description.
-Make sure the base repo and branch are correct.
-Click “Create pull request”.
-
-
-
-# After YOUR PR is Merged:
-
-Once your PR is successfully merged, you will get points as per the GSSOC level labels:
-
-- Level 1 : 3 Points.
-- Level 2 : 7 Points (May vary).
-- Level 3 : 10 Points.
-
-These points will be added to your name on the GSSOC Contributor Leaderboard(On the offcial website).
-
-
-# Code of Conduct
-
-Please make sure to read and adhere to our [Code of Conduct](CODE_OF_CONDUCT.md) before contributing. We expect all contributors to help maintain a welcoming and respectful environment for everyone.
-
-Thank you for your interest in contributing! Let's build something amazing together.
-
-Happy Coding 💡❤
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems as described in [SECURITY.md](SECURITY.md).

@@ -8,6 +8,7 @@
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="design-system.css" />
+    <link rel="stylesheet" href="designs.css">
     <link rel="stylesheet" href="contact.css" />
     <script src="site.js"></script>
   </head>
@@ -15,8 +16,7 @@
     <main>
       <section class="ds-hero">
         <div class="container">
-          <span class="ds-eyebrow"><i class="fas fa-envelope"></i> Contact</span>
-          <h1>Let's <span class="gradient-text">talk</span></h1>
+          <h1>Let's talk</h1>
           <p>Have a question, idea or piece of feedback? We'd love to hear from you.</p>
         </div>
       </section>
@@ -24,10 +24,6 @@
       <section class="contact">
         <div class="container contact__grid">
           <aside class="contact__info">
-            <a class="info-card reveal" href="mailto:contact@animateitnow.com">
-              <span class="info-card__icon"><i class="fas fa-envelope"></i></span>
-              <span><strong>Email us</strong><small>contact@animateitnow.com</small></span>
-            </a>
             <a class="info-card reveal" style="--d:80ms" href="https://github.com/AnujShrivastava01/AnimateItNow/issues" target="_blank" rel="noopener">
               <span class="info-card__icon info-card__icon--cyan"><i class="fab fa-github"></i></span>
               <span><strong>Open an issue</strong><small>Report bugs or request features</small></span>
@@ -36,20 +32,9 @@
               <span class="info-card__icon info-card__icon--pink"><i class="fas fa-life-ring"></i></span>
               <span><strong>Help centre</strong><small>Browse answers to common questions</small></span>
             </a>
-            <p class="contact__note reveal"><i class="fas fa-clock"></i> We usually reply within a couple of working days.</p>
           </aside>
 
           <form class="contact-form reveal" id="contactForm" novalidate>
-            <div class="field-row">
-              <div class="field">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" placeholder="Jane Doe" autocomplete="name" required />
-              </div>
-              <div class="field">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="email" required />
-              </div>
-            </div>
             <div class="field">
               <label for="subject">Subject</label>
               <input type="text" id="subject" name="subject" placeholder="How can we help?" required />
@@ -58,16 +43,12 @@
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="6" placeholder="Tell us a bit more…" required></textarea>
             </div>
-            <button type="submit" class="btn btn-lg" id="submit">Send message <i class="fas fa-paper-plane"></i></button>
+            <p>This opens a public GitHub issue with your message filled in, so you can check it before you post. Leave out anything private.</p>
+            <button type="submit" class="btn btn-lg" id="submit">Continue on GitHub</button>
           </form>
         </div>
       </section>
     </main>
-
-    <div class="toast" id="successMessage" role="status" aria-live="polite">
-      <i class="fas fa-circle-check"></i>
-      <div><strong>Message sent!</strong><span>We'll get back to you soon.</span></div>
-    </div>
 
     <script>
       document.getElementById("contactForm").addEventListener("submit", function (e) {
@@ -78,10 +59,7 @@
           return invalid;
         });
         if (bad.length) { bad[0].focus(); return; }
-        var toast = document.getElementById("successMessage");
-        toast.classList.add("show");
-        this.reset();
-        setTimeout(function () { toast.classList.remove("show"); }, 3500);
+        AnimateItNow.openIssue(this.elements.subject.value, this.elements.message.value);
       });
     </script>
   </body>
