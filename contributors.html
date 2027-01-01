@@ -8,7 +8,8 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="design-system.css" />
-  <link rel="stylesheet" href="designs.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="designs.css" />
   <link rel="stylesheet" href="community.css" />
   <script src="site.js"></script>
 </head>
@@ -22,7 +23,7 @@
       <section class="ds-hero">
         <div class="container">
           <h1>Meet our contributors</h1>
-          <p>The amazing people who make AnimateItNow possible through their contributions.</p>
+          <p>Everyone who has written code for AnimateItNow, with what they have merged.</p>
         </div>
       </section>
 
@@ -31,35 +32,27 @@
         <div class="contributors-stats">
           <div class="stat-card">
             <div class="stat-value" id="totalContributors">0</div>
-            <div class="stat-label">Total Contributors</div>
+            <div class="stat-label">Contributors</div>
           </div>
           <div class="stat-card">
             <div class="stat-value" id="totalCommits">0</div>
-            <div class="stat-label">Total Commits</div>
+            <div class="stat-label">Commits</div>
           </div>
           <div class="stat-card">
             <div class="stat-value" id="totalPRs">0</div>
-            <div class="stat-label">Pull Requests</div>
+            <div class="stat-label">Merged pull requests</div>
           </div>
-        </div>
-
-        <!-- Token Settings Button -->
-        <div class="token-row">
-          <button id="tokenSettingsBtn" class="token-btn" type="button">
-            <i class="fas fa-key"></i> GitHub Token Settings
-          </button>
         </div>
 
         <!-- Search Section -->
         <div class="search-section">
           <div class="search-container">
             <input
-              type="text"
+              type="search"
               id="searchContributors"
               class="search-input"
-              placeholder="Search contributors by name..."
+              placeholder="Find a GitHub username" aria-label="Find a GitHub username"
             />
-            <button id="searchBtn" class="search-btn">Search</button>
           </div>
         </div>
 
@@ -73,408 +66,6 @@
       </section>
     </main>
 
-    <!-- Footer -->
-
-    <!-- Token Settings Modal -->
-    <div id="tokenModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center;">
-      <div style="background: white; padding: 30px; border-radius: 12px; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto;">
-        <h2 style="margin-top: 0; color: var(--primary);">GitHub Token Settings</h2>
-        <p style="color: var(--text-light); margin-bottom: 20px;">
-          Add a GitHub Personal Access Token to increase API rate limits from 60/hour to 5,000/hour.
-        </p>
-        
-        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-          <h3 style="font-size: 1rem; margin-top: 0;">How to get a GitHub Token:</h3>
-          <ol style="margin: 10px 0; padding-left: 20px; color: var(--text-light);">
-            <li>Go to <a href="https://github.com/settings/tokens" target="_blank" style="color: var(--primary);">GitHub Settings → Developer settings → Personal access tokens</a></li>
-            <li>Click "Generate new token (classic)"</li>
-            <li>Give it a name (e.g., "AnimateItNow")</li>
-            <li>Select expiration (or "No expiration")</li>
-            <li>Check <strong>public_repo</strong> scope (read-only access)</li>
-            <li>Click "Generate token" and copy it</li>
-            <li>Paste it below</li>
-          </ol>
-        </div>
-
-        <div style="margin-bottom: 20px;">
-          <label style="display: block; margin-bottom: 8px; font-weight: 600;">GitHub Personal Access Token:</label>
-          <input 
-            type="password" 
-            id="githubTokenInput" 
-            placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
-            style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; font-size: 0.9rem; box-sizing: border-box;"
-          />
-          <small style="color: var(--text-light); display: block; margin-top: 5px;">
-            Token is stored locally in your browser and never sent to our servers.
-          </small>
-        </div>
-
-        <div style="display: flex; gap: 10px; justify-content: flex-end;">
-          <button id="tokenCancelBtn" style="padding: 10px 20px; background: #e9ecef; color: var(--text); border: none; border-radius: 8px; cursor: pointer;">
-            Cancel
-          </button>
-          <button id="tokenSaveBtn" style="padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer;">
-            Save Token
-          </button>
-          <button id="tokenRemoveBtn" style="padding: 10px 20px; background: #dc3545; color: white; border: none; border-radius: 8px; cursor: pointer;">
-            Remove Token
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Scroll to top button -->
-
-    
-    <script>
-      // Contributors data
-      const owner = "AnujShrivastava01";
-      const repo = "AnimateItNow";
-      let contributorsData = [];
-      let filteredContributors = [];
-
-      // GitHub Token Management
-      function getGitHubToken() {
-        return localStorage.getItem('github_token') || null;
-      }
-
-      function setGitHubToken(token) {
-        if (token && token.trim()) {
-          localStorage.setItem('github_token', token.trim());
-        } else {
-          localStorage.removeItem('github_token');
-        }
-      }
-
-      function getApiHeaders() {
-        const headers = {
-          'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'AnimateItNow-Contributors'
-        };
-        const token = getGitHubToken();
-        if (token) {
-          headers['Authorization'] = `token ${token}`;
-        }
-        return headers;
-      }
-
-      // Token Modal Management
-      const tokenModal = document.getElementById('tokenModal');
-      const tokenSettingsBtn = document.getElementById('tokenSettingsBtn');
-      const tokenSaveBtn = document.getElementById('tokenSaveBtn');
-      const tokenCancelBtn = document.getElementById('tokenCancelBtn');
-      const tokenRemoveBtn = document.getElementById('tokenRemoveBtn');
-      const tokenInput = document.getElementById('githubTokenInput');
-
-      // Load existing token
-      const existingToken = getGitHubToken();
-      if (existingToken) {
-        tokenInput.value = existingToken;
-      }
-
-      tokenSettingsBtn.addEventListener('click', () => {
-        tokenModal.style.display = 'flex';
-      });
-
-      tokenCancelBtn.addEventListener('click', () => {
-        tokenModal.style.display = 'none';
-        tokenInput.value = existingToken || '';
-      });
-
-      tokenSaveBtn.addEventListener('click', () => {
-        const token = tokenInput.value.trim();
-        if (token) {
-          setGitHubToken(token);
-          alert('Token saved! Refreshing page...');
-          location.reload();
-        } else {
-          alert('Please enter a valid token');
-        }
-      });
-
-      tokenRemoveBtn.addEventListener('click', () => {
-        if (confirm('Are you sure you want to remove the token?')) {
-          setGitHubToken('');
-          tokenInput.value = '';
-          alert('Token removed! Refreshing page...');
-          location.reload();
-        }
-      });
-
-      // Close modal on outside click
-      tokenModal.addEventListener('click', (e) => {
-        if (e.target === tokenModal) {
-          tokenModal.style.display = 'none';
-          tokenInput.value = existingToken || '';
-        }
-      });
-
-      // Note: Use getApiHeaders() function instead of apiHeaders constant
-
-      // Fetch all pages of contributors
-      async function fetchAllContributors() {
-        let allContributors = [];
-        let page = 1;
-        const perPage = 100;
-
-        while (true) {
-          try {
-            const url = `https://api.github.com/repos/${owner}/${repo}/contributors?per_page=${perPage}&page=${page}`;
-            const response = await fetch(url, { headers: getApiHeaders() });
-
-            // Check rate limit
-            const remaining = response.headers.get('X-RateLimit-Remaining');
-            const resetTime = response.headers.get('X-RateLimit-Reset');
-            
-            if (response.status === 403) {
-              if (resetTime) {
-                const resetDate = new Date(parseInt(resetTime) * 1000);
-                throw new Error(`GitHub API rate limit exceeded. Please try again after ${resetDate.toLocaleTimeString()}`);
-              }
-              throw new Error(`GitHub API error! Status: ${response.status}. Rate limit may be exceeded.`);
-            }
-
-            if (!response.ok) {
-              throw new Error(`GitHub API error! Status: ${response.status}`);
-            }
-
-            const contributors = await response.json();
-
-            if (!Array.isArray(contributors) || contributors.length === 0) {
-              break; // No more pages
-            }
-
-            allContributors = allContributors.concat(contributors);
-            
-            // If we got less than perPage, we're on the last page
-            if (contributors.length < perPage) {
-              break;
-            }
-
-            page++;
-            
-            // Safety limit
-            if (page > 10) break;
-          } catch (error) {
-            console.error("Error fetching contributors:", error);
-            throw error;
-          }
-        }
-
-        return allContributors;
-      }
-
-      // Fetch contributors from GitHub API with caching
-      async function fetchContributors() {
-        const cacheKey = `contributors_${owner}_${repo}`;
-        const cacheDuration = 30 * 60 * 1000; // 30 minutes
-        const cachedItem = sessionStorage.getItem(cacheKey);
-
-        // Check cache first
-        if (cachedItem) {
-          const { timestamp, data } = JSON.parse(cachedItem);
-          if (new Date().getTime() - timestamp < cacheDuration) {
-            console.log("📦 Loading contributors from cache");
-            return data;
-          }
-        }
-
-          try {
-            const token = getGitHubToken();
-            console.log(token ? "🔄 Fetching contributors with token..." : "🔄 Fetching contributors (unauthenticated - limited to 60/hour)...");
-            const contributors = await fetchAllContributors();
-
-          if (!Array.isArray(contributors) || contributors.length === 0) {
-            throw new Error("No contributors found in repository");
-          }
-
-          // Cache the data
-          sessionStorage.setItem(cacheKey, JSON.stringify({
-            timestamp: new Date().getTime(),
-            data: contributors
-          }));
-
-          console.log(`✅ Fetched ${contributors.length} contributors`);
-          return contributors;
-        } catch (error) {
-          console.error("Error fetching contributors:", error);
-          
-          // Try to use cached data even if expired
-          if (cachedItem) {
-            const { data } = JSON.parse(cachedItem);
-            console.warn("⚠️ Using expired cache due to API error");
-            return data;
-          }
-          
-          throw error;
-        }
-      }
-
-      // Render contributors grid
-      function renderContributors(contributors) {
-        const grid = document.getElementById("contributors-grid");
-
-        if (contributors.length === 0) {
-          grid.innerHTML = `
-          <div class="loading-state">
-            <p class="loading-text">No contributors found matching your search.</p>
-          </div>
-        `;
-          return;
-        }
-
-        grid.innerHTML = contributors
-          .map(
-            (contributor) => `
-        <div class="contributor-card">
-          <div class="contributor-header">
-            <img src="${contributor.avatar_url}" alt="${
-              contributor.login
-            }" class="contributor-avatar">
-            <h3 class="contributor-name">${
-              String(contributor.name || contributor.login).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
-            }</h3>
-            <p class="contributor-login">@${contributor.login}</p>
-          </div>
-          <div class="contributor-body">
-            <div class="contributor-stats">
-              <div class="contributor-stat">
-                <div class="contributor-stat-value">${
-                  contributor.contributions
-                }</div>
-                <div class="contributor-stat-label">Contributions</div>
-              </div>
-              <div class="contributor-stat">
-                <div class="contributor-stat-value">${
-                  contributor.public_repos || "-"
-                }</div>
-                <div class="contributor-stat-label">Repos</div>
-              </div>
-              <div class="contributor-stat">
-                <div class="contributor-stat-value">${
-                  contributor.followers || "-"
-                }</div>
-                <div class="contributor-stat-label">Followers</div>
-              </div>
-            </div>
-            ${
-              contributor.bio
-                ? `<p class="contributor-bio">"${contributor.bio}"</p>`
-                : ""
-            }
-            <a href="${
-              contributor.html_url
-            }" target="_blank" class="contributor-link">
-              View Profile
-            </a>
-          </div>
-        </div>
-      `
-          )
-          .join("");
-      }
-
-      // Update stats
-      function updateStats(contributors) {
-        const totalContributors = contributors.length;
-        const totalCommits = contributors.reduce(
-          (sum, contributor) => sum + contributor.contributions,
-          0
-        );
-        const totalPRs = Math.floor(totalCommits * 0.7); // Estimate PRs as 70% of commits
-
-        document.getElementById("totalContributors").textContent =
-          totalContributors;
-        document.getElementById("totalCommits").textContent =
-          totalCommits.toLocaleString();
-        document.getElementById("totalPRs").textContent =
-          totalPRs.toLocaleString();
-      }
-
-      // Search functionality
-      function performSearch() {
-        const searchTerm = document
-          .getElementById("searchContributors")
-          .value.trim()
-          .toLowerCase();
-
-        if (!searchTerm) {
-          filteredContributors = [...contributorsData];
-        } else {
-          filteredContributors = contributorsData.filter(
-            (contributor) =>
-              contributor.login.toLowerCase().includes(searchTerm)
-          );
-        }
-
-        renderContributors(filteredContributors);
-      }
-
-      // Initialize contributors page
-      async function init() {
-        try {
-          const contributors = await fetchContributors();
-
-          // Contributors endpoint already includes: login, avatar_url, html_url, contributions, type
-          // No need for additional API calls per user
-          contributorsData = contributors.sort(
-            (a, b) => b.contributions - a.contributions
-          );
-          filteredContributors = [...contributorsData];
-
-          updateStats(contributorsData);
-          renderContributors(filteredContributors);
-        } catch (error) {
-          console.error("Error initializing contributors:", error);
-          const grid = document.getElementById("contributors-grid");
-          if (grid) {
-            grid.innerHTML = `
-              <div class="loading-state" style="text-align: center; padding: 40px;">
-                <div style="font-size: 3rem; margin-bottom: 20px;">⚠️</div>
-                <div style="font-size: 1.2rem; font-weight: 600; color: #dc3545; margin-bottom: 10px;">Error Loading Contributors</div>
-                <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 20px;">${error.message}</div>
-                <button onclick="sessionStorage.clear(); location.reload();" style="padding: 10px 20px; background: #6C63FF; color: white; border: none; border-radius: 5px; cursor: pointer;">Retry</button>
-              </div>
-            `;
-          }
-          
-          // Show error in stats
-          document.getElementById("totalContributors").textContent = "0";
-          document.getElementById("totalCommits").textContent = "0";
-          document.getElementById("totalPRs").textContent = "0";
-          return;
-        }
-
-        // Set up search functionality
-        document
-          .getElementById("searchBtn")
-          .addEventListener("click", performSearch);
-        document
-          .getElementById("searchContributors")
-          .addEventListener("keyup", function (e) {
-            
-            if ("abcdefghijklmnopqrstuvwxyz".includes(e.key)) {
-              performSearch();
-            }
-            if (e.key=== "Backspace") {
-              performSearch();
-            }
-           
-          });
-
-        // Clear search on escape key
-        document
-          .getElementById("searchContributors")
-          .addEventListener("keydown", function (e) {
-            if (e.key === "Escape") {
-              this.value = "";
-              performSearch();
-            }
-          });
-      }
-
-      // Start initialization
-      init();
-    </script>
+    <script src="community.js"></script>
   </body>
 </html>

@@ -288,8 +288,13 @@
         background: #0069d9;
       }
     </style>
-  </head>
-  <body>
+    <!-- site theme -->
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <script src="../site.js"></script>
+  <!-- /site theme -->
+</head>
+  <body data-no-nav data-no-footer>
     <nav class="navbar scroll-fade">
       <div class="nav-left">
         <img src="../images/logo.png" alt="AnimateItNow Logo" class="logo" />
@@ -680,8 +685,8 @@
       >
     </div>
 
-    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
     <script>
       // Toggle code block visibility

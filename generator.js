@@ -14,6 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // Gradient Controls
   const gradientColor1 = document.getElementById("gradientColor1");
   const gradientColor2 = document.getElementById("gradientColor2");
+  const styles = getComputedStyle(document.documentElement);
+  // Dark designs have pale main colours, and the preview text is white.
+  const dark = document.documentElement.dataset.theme === "dark";
+  gradientColor1.value = dark ? "#4338ca" : styles.getPropertyValue("--primary").trim();
+  gradientColor2.value = dark ? "#9d2f8f" : styles.getPropertyValue("--accent").trim();
   const gradientDirection = document.getElementById("gradientDirection");
 
   // Border Radius Controls

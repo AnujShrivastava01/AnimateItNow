@@ -333,8 +333,13 @@
             }
         }
     </style>
+  <!-- site theme -->
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <script src="../site.js"></script>
+  <!-- /site theme -->
 </head>
-<body>
+<body data-no-nav data-no-footer>
     <!-- Navigation Header -->
   <nav class="navbar scroll-fade">
     <div class="nav-left">
@@ -553,7 +558,7 @@
         }
 
         // Mobile menu toggle
-        menuToggle.addEventListener('click', function() {
+        menuToggle?.addEventListener('click', function() {
             navLinks.classList.toggle('active');
             const icon = this.querySelector('i');
             if (navLinks.classList.contains('active')) {

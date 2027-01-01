@@ -7,15 +7,8 @@
   var names = ["All"].concat(list.map(function (c) { return c.category; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
   var active = names.indexOf(decodeURIComponent(location.hash.slice(1))) > 0 ? decodeURIComponent(location.hash.slice(1)) : "All";
 
-  function find(query) {
-    var q = query.trim().toLowerCase();
-    if (!q) return list;
-    var direct = list.filter(function (c) { return (c.name + " " + c.category + " " + c.description + " " + c.words.join(" ")).toLowerCase().indexOf(q) > -1; });
-    return direct.length ? direct : E.rank(q).map(function (r) { return r.component; });
-  }
-
   function render() {
-    var shown = find(search.value).filter(function (c) { return active === "All" || c.category === active; });
+    var shown = E.search(search.value).filter(function (c) { return active === "All" || c.category === active; });
     grid.replaceChildren.apply(grid, shown.map(function (c) { return tiles.get(c.id); }));
     count.textContent = shown.length === 1 ? "1 component" : shown.length + " components";
     cats.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.textContent === active)); });
@@ -42,4 +35,5 @@
   });
   search.addEventListener("input", render);
   render();
+  if (location.hash === "#search") search.focus();
 })();

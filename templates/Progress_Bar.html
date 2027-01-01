@@ -614,9 +614,14 @@
             background: var(--border);
         }
     </style>
-  </head>
+    <!-- site theme -->
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <script src="../site.js"></script>
+  <!-- /site theme -->
+</head>
 
-  <body>
+  <body data-no-nav data-no-footer>
     <!-- Navigation -->
     <nav class="navbar">
       <div class="nav-left">
@@ -2567,7 +2572,6 @@
         function setTheme(isDark) {
             const icon = themeToggle.querySelector('i');
             body.classList.toggle('dark-theme', isDark);
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
             
             if (icon) {
                 icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
@@ -2582,6 +2586,7 @@
         // Theme toggle event
         themeToggle.addEventListener('click', () => {
             setTheme(!body.classList.contains('dark-theme'));
+            localStorage.setItem('theme', body.classList.contains('dark-theme') ? 'dark' : 'light');
         });
 
         // Snake cursor toggle functionality

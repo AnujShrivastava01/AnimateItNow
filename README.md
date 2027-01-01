@@ -6,15 +6,16 @@ Describe the motion you want in a sentence. Get a working animated component, sc
 
 [![Test](https://github.com/AnujShrivastava01/AnimateItNow/actions/workflows/test.yml/badge.svg)](https://github.com/AnujShrivastava01/AnimateItNow/actions/workflows/test.yml)
 
-![The homepage in its six designs](images/designs.jpg)
+![The homepage in dark and light mode](images/homepage.jpg)
 
 ## What it does
 
-- **Studio.** Type "a slow wave loader in teal" and adjust the result. The built-in engine matches your words to the library, works offline and is free. You can switch to Claude, with your own API key, to have something new written from scratch.
+- **Studio.** Type "a slow wave loader in teal" and adjust the result. The built-in engine matches your words to the library, works offline and is free. For anything else, switch to AI: Google Gemini, Groq and OpenRouter have free keys, and Claude works with a paid one.
 - **Keyframe timeline.** Pause any component, drag the playhead, or slow it to a tenth of its speed.
-- **43 components.** Buttons, loaders, cards, text, inputs, navigation, feedback and backgrounds. They respect reduced motion and need no library.
+- **54 components.** Buttons, loaders, cards, text, inputs, navigation, feedback and backgrounds. They respect reduced motion and need no library.
 - **Exports.** HTML, CSS and JavaScript, a React component, a complete page, or a prompt for your coding agent.
-- **Six site designs, light and dark.** One set of markup, themed with CSS variables. Pick one in the navbar or add `?design=riso` to a URL.
+- **Dark and light.** The site starts dark. The switch in the navbar changes it and remembers your choice, and a button in the footer stops the background motion.
+- **Search.** Press Ctrl K (⌘ K on a Mac) on any page to find a component, template or page.
 - **Also here.** Full-page templates, a live editor, a CSS generator and a hover-effect playground.
 
 ## Run it locally
@@ -36,14 +37,21 @@ Run the tests with `npm test` (Node 22 or later).
 | [`registry/components.js`](registry/components.js) | Every component. The library, studio, homepage and tests read this file. |
 | [`engine.js`](engine.js) | Turns a prompt into a component, and a component into code. |
 | [`stage.js`](stage.js) | Live previews, the timeline and the sandbox for generated code. |
+| [`ai.js`](ai.js) | Component generation with Gemini, Groq and OpenRouter, and the list of AI services. |
 | [`claude.js`](claude.js) | Component generation with Claude. |
-| [`designs.css`](designs.css) | The six designs as CSS variables. |
-| [`site.js`](site.js) | The navbar, footer, and design and theme switchers on every page. |
-| [`tests/`](tests) | Component rules, colour contrast, exports, the Claude client and links. |
+| [`tokens.css`](tokens.css), [`designs.css`](designs.css) | The site's look: dark and light palettes as CSS variables, then the navigation, buttons and panels. |
+| [`site.js`](site.js), [`search.js`](search.js) | The navbar, footer, light and dark switch and search on every page. |
+| [`index.html`](index.html), [`home.js`](home.js), [`home.css`](home.css) | The homepage. |
+| [`community.js`](community.js), [`netlify/functions/community.mjs`](netlify/functions/community.mjs) | Contributors and leaderboard. The function reads GitHub with a token that stays on the server. |
+| [`tests/`](tests) | Component rules, colour contrast, exports, the AI clients and links. |
 
 ## Your API key
 
-The Claude option sends your key from your browser straight to Anthropic. It is held in memory and forgotten when you close the page. Generated code runs in a sandboxed frame with no network access. [SECURITY.md](SECURITY.md) has the details.
+The AI option sends your key from your browser straight to the service it belongs to. It is held in memory and forgotten when you close the page. Generated code runs in a sandboxed frame with no network access. [SECURITY.md](SECURITY.md) has the details.
+
+## Contributor data
+
+The contributors and leaderboard pages show `data/community.json`, which `npm run update-data` writes. On Netlify they then ask a small function for newer numbers, which are shared by all visitors for an hour. It works without a token. To raise the GitHub limit, the site owner adds `GITHUB_TOKEN` under Project configuration, Environment variables: a fine-grained token with read-only access to public repositories. It never reaches a browser.
 
 ## Contributing
 

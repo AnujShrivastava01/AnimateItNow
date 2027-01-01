@@ -1,5 +1,5 @@
 /* Component library page. */
-.lib__bar { position: sticky; top: var(--header-height); z-index: 20; padding: 14px 0; background: var(--bg); border-block: 1px solid var(--border); }
+.lib__bar { position: sticky; top: var(--header-height); z-index: 20; padding: 14px 0; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(18px) saturate(1.4); border-block: 1px solid var(--border); }
 .lib__bar .container { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .lib__bar input { flex: 1 1 260px; min-width: 0; padding: 10px 14px; font-size: 1rem; border: var(--line) solid var(--border-strong); border-radius: var(--radius); }
 .lib__cats { display: flex; flex-wrap: wrap; gap: 4px; }

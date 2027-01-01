@@ -1,0 +1,68 @@
+/* Makes a template demo follow the site design. It loads after the demo's own CSS and is
+   left out of copied code. Demos that exist to show a colour effect keep their colours. */
+body { padding: 0 !important; margin: 0 !important; color: var(--text) !important; background: var(--bg) !important; font-family: var(--font-sans) !important; }
+body > :is(nav, footer), #cursor-snake, .cursor-snake, #loader, .theme-toggle, .bg-elements, .bg-animation { display: none !important; }
+:is(h1, h2, h3, h4) { color: inherit !important; background: none !important; -webkit-text-fill-color: currentColor !important; font-family: var(--font-display) !important; font-weight: var(--display-weight) !important; font-stretch: var(--display-width); text-shadow: none !important; }
+:is(p, li, label, .subtitle, .description) { color: inherit; font-family: inherit !important; }
+:is(input, textarea, select, button) { font-family: inherit !important; }
+:is(input:not([type="checkbox"], [type="radio"]), textarea, select) { color: var(--text) !important; background: var(--surface) !important; border-color: var(--border-strong) !important; border-radius: var(--radius) !important; }
+::placeholder { color: var(--text-muted) !important; opacity: 1; }
+
+div, span, a { font-family: inherit; }
+
+/* Panels */
+:is(body > section, .contact-grid > div, .button-card, .accordion-item, .faq-item, .demo-box, .demo-actions, .progress-card, .quote-box, .title-stats, .form-box, .card-system, .plan-card, .sandclock-section, .card-flip-front, .code-container, .scroll-carousel > *, .radio-carousel .slide) {
+  color: var(--text) !important; background: var(--surface) !important; border: max(1px, var(--line)) solid var(--border) !important; border-radius: var(--radius-lg) !important; box-shadow: var(--shadow-card) !important;
+}
+:is(body > section, .accordion-item, .demo-box) :is(.accordion-item, .faq-item, .scroll-carousel > *) { box-shadow: none !important; }
+:is(.accordion-body, .accordion-header, .show-code, body > .container, .main-content, .header, .progress-section) { color: var(--text) !important; background: transparent !important; box-shadow: none !important; }
+:is(.sticky-demo-navbar, .hamburger-navbar, .tab-navbar, .pill-navbar, .sidebar, .hero-1, .hero-2, .hero-4) { color: var(--text) !important; background: var(--bg-tertiary) !important; border-color: var(--border) !important; border-radius: var(--radius) !important; }
+:is(.sticky-demo-navbar, .hamburger-navbar, .tab-navbar, .pill-navbar, .sidebar) :is(a, span, div) { color: var(--text) !important; }
+:is(.slider .card, .hero-4 .left) { color: var(--on-primary) !important; background: var(--primary) !important; border-radius: var(--radius-lg) !important; }
+:is(.slider .card, .hero-4 .left) * { color: inherit !important; }
+
+/* Controls */
+:is(.expand-btn, .show-code-btn, .copy-btn, .toggle-btn, .choose-btn, .submit-button, .card-btn, .card-actions .button, .tab, .code-tab.active, .action-label, .form-section button, .hero-1 button, .hero-2 button, .buttons button, .home-button, .controls .btn, .view-code-btn, .pill-link.active, .get-code-btn) {
+  color: var(--on-primary) !important; background: var(--primary) !important; border: 0 !important; border-radius: var(--btn-radius) !important; font-weight: 600; box-shadow: none !important;
+}
+:is(.expand-btn, .show-code-btn, .copy-btn, .toggle-btn, .choose-btn, .action-label):hover { background: var(--primary-dark) !important; }
+.tab:not(.active), .controls .btn-secondary { color: var(--text) !important; background: var(--bg-tertiary) !important; }
+:is(.plan-icon, .quote-icon, .info-section i, .features i, .stat-number, .progress-card h3 i, .price) { color: var(--primary) !important; -webkit-text-fill-color: currentColor; }
+:is(pre, .code-block, .code-content) { color: var(--footer-text) !important; background: var(--footer-bg) !important; border-color: var(--border-strong) !important; border-radius: var(--radius) !important; text-shadow: none !important; }
+pre * { color: inherit !important; }
+:focus-visible { outline: 3px solid var(--primary) !important; outline-offset: 3px; }
+
+/* Text that was only ever white, and small parts that need the design's own pair of colours */
+.content-wrapper, .content-wrapper > :is(h1, p), .hero-2 p, .code-header :is(h2, p), .quote-counter, .quote-counter span { color: var(--text) !important; }
+.demo-card { background: var(--bg-tertiary) !important; border-radius: var(--radius) !important; }
+.demo-card p { color: var(--text) !important; }
+.download-btn, .step.active .step-circle { color: var(--on-primary) !important; background: var(--primary) !important; }
+.step:not(.active, .completed) .step-circle { color: var(--text) !important; }
+.hero-4 .left button { color: var(--text) !important; background: var(--surface) !important; }
+.button-wrapper { background: var(--footer-bg) !important; border-radius: var(--radius) !important; }
+.button-wrapper > button:not(.btn) { min-height: 48px; padding: 12px 26px; font-size: 1rem; font-weight: 600; }
+
+/* Demos whose own layout assumed the old navigation bar, or never finished loading */
+body > section:not(.code-section) { box-sizing: border-box; width: auto !important; max-width: min(1100px, 100% - 40px) !important; margin: 28px auto !important; }
+.main-content { opacity: 1 !important; visibility: visible !important; margin-top: 0 !important; }
+.templates-main { padding-top: 2rem !important; }
+.card-system.card-flip { background: none !important; border: 0 !important; box-shadow: none !important; }
+.card-flip-back { color: var(--on-primary) !important; background: var(--primary) !important; border-radius: var(--radius-lg) !important; }
+.card-flip-back .card-btn { color: var(--text) !important; background: var(--surface) !important; }
+.login-section { background: var(--bg-tertiary) !important; }
+.login-section .form-box { backdrop-filter: none !important; }
+.login-section :is(label, a, span, p, ion-icon) { color: var(--text) !important; }
+.login-section .input-field { background: none !important; border-width: 0 0 2px !important; border-radius: 0 !important; }
+.pong-container { color: var(--footer-text) !important; background: var(--footer-bg) !important; }
+.pong-container .home-button { color: var(--on-accent) !important; background: var(--accent) !important; }
+.code-section { background: var(--bg) !important; }
+:is(.load, .load-modal-box) { color: var(--text) !important; background: var(--bg-tertiary) !important; border-radius: var(--radius) !important; }
+.load-modal-box { background: none !important; } :is(.load, .load-modal-box) { box-sizing: border-box; max-width: 100%; }
+body > .container { margin-top: 28px !important; }
+@media (max-width: 600px) {
+  :is(.sticky-demo-navbar, .tab-navbar, .pill-navbar, .tab-links, .pill-links) { flex-wrap: wrap !important; height: auto !important; gap: 8px 14px !important; }
+  :is(.sticky-demo-navbar, .tab-navbar, .pill-navbar) a { margin-left: 0 !important; }
+}
+.testimonial-section { width: 100%; min-width: 0; box-sizing: border-box; padding: 20px; }
+.testimonial-section .card { box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }

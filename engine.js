@@ -63,6 +63,16 @@
       .sort(function (a, b) { return b.score - a.score || a.order - b.order; });
   }
 
+  /** What a search box shows for `query`: names first, then every other mention, then close matches. */
+  function search(query) {
+    var q = query.trim().toLowerCase();
+    if (!q) return registry;
+    var named = registry.filter(function (c) { return (" " + c.name.toLowerCase()).indexOf(" " + q) > -1; });
+    var other = registry.filter(function (c) { return named.indexOf(c) === -1 && (c.name + " " + c.category + " " + c.description + " " + c.words.join(" ")).toLowerCase().indexOf(q) > -1; });
+    var direct = named.concat(other);
+    return direct.length ? direct : rank(q).map(function (r) { return r.component; });
+  }
+
   function readColors(text) {
     var found = [];
     var re = /#(?:[0-9a-f]{6}|[0-9a-f]{3})\b|[a-z]+/g, m;
@@ -157,7 +167,7 @@
 
   function toDocument(built) {
     var v = built.values, script = pageScript(built);
-    return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + escapeHtml(built.name) + "</title>\n<style>\nbody { min-height: 100vh; margin: 0; display: grid; place-items: center; font-family: system-ui, sans-serif; background: " + (v.dark ? "#0f1322" : "#f1f3f8") + "; }\n\n" +
+    return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + escapeHtml(built.name) + "</title>\n<style>\nbody { min-height: 100vh; margin: 0; display: grid; place-items: center; font-family: system-ui, sans-serif; background: " + (v.dark ? "#0e0e10" : "#f4f5f7") + "; }\n\n" +
       built.css + "\n</style>\n</head>\n<body>\n" + built.html + "\n" + (script ? "<script>\n" + script + "\n</" + "script>\n" : "") + "</body>\n</html>\n";
   }
 
@@ -189,7 +199,7 @@
   }
 
   var api = {
-    registry: registry, COLORS: COLORS, get: get, rank: rank, interpret: interpret, resolve: resolve, build: build,
+    registry: registry, COLORS: COLORS, get: get, rank: rank, search: search, interpret: interpret, resolve: resolve, build: build,
     pageScript: pageScript, toDocument: toDocument, toReact: toReact, toAgentPrompt: toAgentPrompt, textOn: textOn, contrast: contrast
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

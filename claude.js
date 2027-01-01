@@ -23,7 +23,8 @@ const SCHEMA = {
   additionalProperties: false,
 };
 
-const SYSTEM = `You write small animated UI components for AnimateItNow, an open-source library people copy and paste from.
+/** The brief every AI service gets. */
+export const SYSTEM = `You write small animated UI components for AnimateItNow, an open-source library people copy and paste from.
 
 Return one self-contained component as HTML, CSS and JavaScript.
 - Plain HTML, CSS and JavaScript. No frameworks, imports, external fonts, images or network requests. Draw artwork with CSS or inline SVG.
@@ -36,14 +37,18 @@ Return one self-contained component as HTML, CSS and JavaScript.
 
 export class GenerationError extends Error {}
 
+/** What the visitor asked for, with the current code when they want it changed. */
+export function request(prompt, current) {
+  return current
+    ? `Change this component as asked, and keep everything else as it is.\n\nRequest: ${prompt}\n\nHTML:\n${current.html}\n\nCSS:\n${current.css}\n\nJavaScript:\n${current.js || "(none)"}`
+    : prompt;
+}
+
 /** @param {{apiKey: string, model: string, prompt: string, current?: object, onProgress?: Function, signal?: AbortSignal, fetch?: Function}} options */
 export async function generate({ apiKey, model, prompt, current, onProgress, signal, fetch }) {
   const { Anthropic } = await import("./vendor/anthropic-sdk.js");
   const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true, ...(fetch && { fetch }) });
   const chosen = MODELS.find((m) => m.id === model) || MODELS[0];
-  const content = current
-    ? `Change this component as asked, and keep everything else as it is.\n\nRequest: ${prompt}\n\nHTML:\n${current.html}\n\nCSS:\n${current.css}\n\nJavaScript:\n${current.js || "(none)"}`
-    : prompt;
 
   try {
     const stream = client.beta.messages.stream(
@@ -51,7 +56,7 @@ export async function generate({ apiKey, model, prompt, current, onProgress, sig
         model: chosen.id,
         max_tokens: 64000,
         system: SYSTEM,
-        messages: [{ role: "user", content }],
+        messages: [{ role: "user", content: request(prompt, current) }],
         output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
         // If a safety classifier declines by mistake, the API retries on another model.
         ...(chosen.fallbacks && { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }),

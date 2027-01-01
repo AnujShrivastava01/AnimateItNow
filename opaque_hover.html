@@ -11,7 +11,7 @@ c<!DOCTYPE html>
     <style>
         /* CSS Variables for Theming */
         :root {
-            --primary: #6c63ff;
+            --primary: #5b52e8;
             --primary-light: #8a84ff;
             --primary-dark: #554fd8;
             --secondary: #ff6584;
@@ -31,7 +31,7 @@ c<!DOCTYPE html>
         .dark-theme {
             --primary: #8a84ff;
             --primary-light: #a8a4ff;
-            --primary-dark: #6c63ff;
+            --primary-dark: #5b52e8;
             --secondary: #ff8fa3;
             --accent: #4dd0e1;
             --text: #f8f9fa;
@@ -71,7 +71,7 @@ c<!DOCTYPE html>
         /* Header Styles */
         .header {
             background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: white;
+            color: var(--on-primary);
             padding: 100px 0 60px;
             text-align: center;
             margin-bottom: 40px;
@@ -168,7 +168,7 @@ c<!DOCTYPE html>
             display: flex;
             justify-content: center;
             align-items: center;
-            color: white;
+            color: var(--on-primary);
             border-radius: var(--radius);
             transition: var(--transition);
             font-weight: 600;
@@ -220,6 +220,7 @@ c<!DOCTYPE html>
         }
 
         .code-tabs {
+            flex-wrap: wrap;
             display: flex;
             margin-bottom: 20px;
             border-bottom: 1px solid var(--border);
@@ -237,7 +238,7 @@ c<!DOCTYPE html>
         }
 
         .code-tab.active {
-            color: var(--primary);
+            color: var(--primary-dark);
             border-bottom: 3px solid var(--primary);
         }
 
@@ -294,7 +295,7 @@ c<!DOCTYPE html>
         .control-input:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 10%, transparent);
         }
 
         .preview-box {
@@ -305,7 +306,7 @@ c<!DOCTYPE html>
             display: flex;
             justify-content: center;
             align-items: center;
-            color: white;
+            color: #fff;
             font-weight: 600;
             border-radius: var(--radius);
             transition: var(--transition);
@@ -377,7 +378,7 @@ c<!DOCTYPE html>
             border: none;
             outline: none;
             background-color: var(--primary);
-            color: white;
+            color: var(--on-primary);
             cursor: pointer;
             padding: 15px;
             border-radius: 50%;
@@ -394,31 +395,6 @@ c<!DOCTYPE html>
             transform: translateY(-3px);
         }
     
-
-        /* Theme Toggle */
-        .theme-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            box-shadow: var(--shadow);
-            z-index: 100;
-            transition: var(--transition);
-        }
-
-        .theme-toggle:hover {
-            transform: rotate(30deg);
-        }
 
         /* Responsive Design */
         @media (max-width: 768px) {
@@ -445,7 +421,8 @@ c<!DOCTYPE html>
         }
     </style>
     <link rel="stylesheet" href="design-system.css">
-    <link rel="stylesheet" href="designs.css">
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="designs.css" />
     <link rel="stylesheet" href="tools.css">
     <script src="site.js"></script>
 </head>
@@ -557,7 +534,7 @@ c<!DOCTYPE html>
 
                     <pre class="code-block" id="css-code">/* Basic opacity on hover */
 .opaque-element {
-    background-color: #6c63ff;
+    background-color: #5b52e8;
     color: white;
     padding: 15px 30px;
     border-radius: 8px;
@@ -588,7 +565,7 @@ c<!DOCTYPE html>
         .opaque-box {
             width: 200px;
             height: 60px;
-            background: #6c63ff;
+            background: #5b52e8;
             color: white;
             display: flex;
             align-items: center;
@@ -615,7 +592,7 @@ c<!DOCTYPE html>
         .fancy-opaque {
             width: 200px;
             height: 60px;
-            background: linear-gradient(45deg, #6c63ff, #36d1dc);
+            background: linear-gradient(45deg, #5b52e8, #36d1dc);
             color: white;
             display: flex;
             align-items: center;
@@ -663,7 +640,7 @@ c<!DOCTYPE html>
 
                     <div class="control-group">
                         <label class="control-label">Background Color</label>
-                        <input type="color" id="colorPicker" class="control-input" value="#6c63ff">
+                        <input type="color" id="colorPicker" class="control-input" value="#5b52e8">
                     </div>
 
                     <div class="control-group">
@@ -678,7 +655,7 @@ c<!DOCTYPE html>
 
                 <div class="code-content">
                     <pre id="customCssCode">.custom-opaque {
-    background-color: #6c63ff;
+    background-color: #5b52e8;
     color: white;
     padding: 15px 30px;
     border-radius: 8px;

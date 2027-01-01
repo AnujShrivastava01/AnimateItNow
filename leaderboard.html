@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
   <link rel="stylesheet" href="design-system.css" />
-  <link rel="stylesheet" href="designs.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="designs.css" />
   <link rel="stylesheet" href="community.css" />
   <script src="site.js"></script>
 </head>
@@ -23,7 +24,7 @@
       <section class="ds-hero">
         <div class="container">
           <h1>Contributor leaderboard</h1>
-          <p>Track contributions and celebrate our amazing community members.</p>
+          <p>Points for every merged pull request and closed issue. Labels set how much each one is worth.</p>
         </div>
       </section>
 
@@ -36,50 +37,28 @@
                 </div>
                 <div class="stat-card">
                     <div class="stat-value" id="totalPRs">–</div>
-                    <div class="stat-label">Total Contributions</div>
+                    <div class="stat-label">Contributions</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value" id="totalPoints">–</div>
-                    <div class="stat-label">Total Points</div>
+                    <div class="stat-label">Points</div>
                 </div>
-            </div>
-
-            <!-- Token Settings Button -->
-            <div class="token-row">
-          <button id="tokenSettingsBtn" class="token-btn" type="button">
-                    <i class="fas fa-key"></i> GitHub Token Settings
-                </button>
             </div>
 
 
             <!-- Search and Filter Section -->
             <div class="search-filter-section">
                 <div class="search-container">
-                    <input type="text" id="searchUser" class="search-input" placeholder="Search contributors..." />
-                    <button id="searchBtn" class="search-btn">
-                        Search
-                    </button>
+                    <input type="text" id="searchUser" class="search-input" placeholder="Find a GitHub username" aria-label="Find a GitHub username" />
                 </div>
 
                 <div class="filter-container">
                     <div class="filter-group">
-                        <label class="filter-label">Time Period</label>
-                        <select id="timeFilter" class="filter-select">
-                            <option value="all">All Time</option>
-                            <option value="week1">Week 1</option>
-                            <option value="week2">Week 2</option>
-                            <option value="week3">Week 3</option>
-                            <option value="week4">Week 4</option>
-                            <option value="month">This Month</option>
-                        </select>
-                    </div>
-
-                    <div class="filter-group">
-                        <label class="filter-label">Sort By</label>
+                        <label class="filter-label" for="sortFilter">Sort by</label>
                         <select id="sortFilter" class="filter-select">
-                            <option value="points">Points (High to Low)</option>
-                            <option value="name">Name (A to Z)</option>
-                            <option value="prs">PR Count (High to Low)</option>
+                            <option value="points">Most points</option>
+                            <option value="name">Name</option>
+                            <option value="prs">Most pull requests</option>
                         </select>
                     </div>
                 </div>
@@ -115,481 +94,13 @@
 
             <!-- Download Section -->
             <div class="download-section">
-                <button class="download-button" onclick="downloadCsv()">
+                <button class="download-button" id="downloadCsv" type="button">
                     <i class="fas fa-download"></i> Download as CSV
                 </button>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-
-    <!-- Token Settings Modal -->
-    <div id="tokenModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center;">
-        <div style="background: white; padding: 30px; border-radius: 12px; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto;">
-            <h2 style="margin-top: 0; color: #6C63FF;">GitHub Token Settings</h2>
-            <p style="color: #6c757d; margin-bottom: 20px;">
-                Add a GitHub Personal Access Token to increase API rate limits from 60/hour to 5,000/hour.
-            </p>
-            
-            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-                <h3 style="font-size: 1rem; margin-top: 0;">How to get a GitHub Token:</h3>
-                <ol style="margin: 10px 0; padding-left: 20px; color: #6c757d;">
-                    <li>Go to <a href="https://github.com/settings/tokens" target="_blank" style="color: #6C63FF;">GitHub Settings → Developer settings → Personal access tokens</a></li>
-                    <li>Click "Generate new token (classic)"</li>
-                    <li>Give it a name (e.g., "AnimateItNow")</li>
-                    <li>Select expiration (or "No expiration")</li>
-                    <li>Check <strong>public_repo</strong> scope (read-only access)</li>
-                    <li>Click "Generate token" and copy it</li>
-                    <li>Paste it below</li>
-                </ol>
-            </div>
-
-            <div style="margin-bottom: 20px;">
-                <label style="display: block; margin-bottom: 8px; font-weight: 600;">GitHub Personal Access Token:</label>
-                <input 
-                    type="password" 
-                    id="githubTokenInput" 
-                    placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
-                    style="width: 100%; padding: 12px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 0.9rem; box-sizing: border-box;"
-                />
-                <small style="color: #6c757d; display: block; margin-top: 5px;">
-                    Token is stored locally in your browser and never sent to our servers.
-                </small>
-            </div>
-
-            <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                <button id="tokenCancelBtn" style="padding: 10px 20px; background: #e9ecef; color: #2a2a3c; border: none; border-radius: 8px; cursor: pointer;">
-                    Cancel
-                </button>
-                <button id="tokenSaveBtn" style="padding: 10px 20px; background: #6C63FF; color: white; border: none; border-radius: 8px; cursor: pointer;">
-                    Save Token
-                </button>
-                <button id="tokenRemoveBtn" style="padding: 10px 20px; background: #dc3545; color: white; border: none; border-radius: 8px; cursor: pointer;">
-                    Remove Token
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Scroll to top button -->
-
-    <script>
-    // Final, Corrected Leaderboard Script with Caching
-    const owner = "AnujShrivastava01";
-    const repo = "AnimateItNow";
-    const pointsPerLevel = {
-        "level1": 3, "level2": 7, "level3": 10, "good first issue": 2, "bug": 5,
-        "enhancement": 8, "documentation": 4, "hacktoberfest": 3
-    };
-    let contributorsData = [];
-    let currentPage = 1;
-    const perPage = 10;
-    let currentSort = 'points';
-    let filteredData = null;
-
-    // GitHub Token Management
-    function getGitHubToken() {
-        return localStorage.getItem('github_token') || null;
-    }
-
-    function setGitHubToken(token) {
-        if (token && token.trim()) {
-            localStorage.setItem('github_token', token.trim());
-        } else {
-            localStorage.removeItem('github_token');
-        }
-    }
-
-    function getApiHeaders() {
-        const headers = {
-            'Accept': 'application/vnd.github.v3+json',
-            'User-Agent': 'AnimateItNow-Leaderboard'
-        };
-        const token = getGitHubToken();
-        if (token) {
-            headers['Authorization'] = `token ${token}`;
-        }
-        return headers;
-    }
-
-    // Token Modal Management (initialize after DOM loads)
-    document.addEventListener('DOMContentLoaded', () => {
-        const tokenModal = document.getElementById('tokenModal');
-        const tokenSettingsBtn = document.getElementById('tokenSettingsBtn');
-        const tokenSaveBtn = document.getElementById('tokenSaveBtn');
-        const tokenCancelBtn = document.getElementById('tokenCancelBtn');
-        const tokenRemoveBtn = document.getElementById('tokenRemoveBtn');
-        const tokenInput = document.getElementById('githubTokenInput');
-
-        if (!tokenModal || !tokenSettingsBtn) return; // Elements not found
-
-        // Load existing token
-        const existingToken = getGitHubToken();
-        if (existingToken && tokenInput) {
-            tokenInput.value = existingToken;
-        }
-
-        tokenSettingsBtn.addEventListener('click', () => {
-            tokenModal.style.display = 'flex';
-        });
-
-        if (tokenCancelBtn) {
-            tokenCancelBtn.addEventListener('click', () => {
-                tokenModal.style.display = 'none';
-                if (tokenInput) tokenInput.value = existingToken || '';
-            });
-        }
-
-        if (tokenSaveBtn) {
-            tokenSaveBtn.addEventListener('click', () => {
-                const token = tokenInput ? tokenInput.value.trim() : '';
-                if (token) {
-                    setGitHubToken(token);
-                    alert('Token saved! Refreshing page...');
-                    location.reload();
-                } else {
-                    alert('Please enter a valid token');
-                }
-            });
-        }
-
-        if (tokenRemoveBtn) {
-            tokenRemoveBtn.addEventListener('click', () => {
-                if (confirm('Are you sure you want to remove the token?')) {
-                    setGitHubToken('');
-                    if (tokenInput) tokenInput.value = '';
-                    alert('Token removed! Refreshing page...');
-                    location.reload();
-                }
-            });
-        }
-
-        // Close modal on outside click
-        tokenModal.addEventListener('click', (e) => {
-            if (e.target === tokenModal) {
-                tokenModal.style.display = 'none';
-                if (tokenInput) tokenInput.value = existingToken || '';
-            }
-        });
-    });
-
-    // --- UTILITY FUNCTIONS ---
-    function scrollToTop() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    window.onscroll = () => {
-        const scrollBtn = document.getElementById("scrollBtn");
-        if (scrollBtn) {
-            scrollBtn.style.display = (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) ? "block" : "none";
-        }
-    };
-
-    // --- DATA FETCHING & PROCESSING ---
-    // Titles and names come from GitHub users, so they must never be read as HTML.
-    const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-
-    async function fetchPage(url, page) {
-        const response = await fetch(`${url}&page=${page}`, { headers: getApiHeaders() });
-        if (response.status === 403 || response.status === 429) {
-            const reset = response.headers.get('X-RateLimit-Reset');
-            throw new Error('GitHub limits how often this page can ask for data.' +
-                (reset ? ` Try again after ${new Date(reset * 1000).toLocaleTimeString()}.` : ' Try again later.'));
-        }
-        if (!response.ok) throw new Error(`GitHub answered with status ${response.status}.`);
-        return { items: await response.json(), link: response.headers.get('Link') || '' };
-    }
-
-    // The first page says how many there are, so the rest can load at the same time.
-    async function fetchAllPages(url) {
-        const maxPages = 10;
-        const first = await fetchPage(url, 1);
-        const last = /[?&]page=(\d+)[^>]*>; rel="last"/.exec(first.link);
-        const count = Math.min(last ? Number(last[1]) : 1, maxPages);
-        const rest = await Promise.all(Array.from({ length: count - 1 }, (_, i) => fetchPage(url, i + 2)));
-        return first.items.concat(...rest.map(r => r.items));
-    }
-
-    function calculateContributorData(contributions) {
-        const data = {};
-        contributions.forEach(item => {
-            // Handle both PRs (item.user) and issues (item.user)
-            // Skip if no user or if it's a PR that wasn't merged (for PRs)
-            if (!item.user || !item.user.login) return;
-            
-            // For PRs, only count merged ones (already filtered, but double-check)
-            const isPR = Boolean(item.merged_at);
-            if (item.pull_request && !isPR) return;
-            
-            const user = item.user.login;
-            const avatar = item.user.avatar_url || 'https://github.com/identicons/' + user + '.png';
-            
-            if (!data[user]) {
-                data[user] = { contributions: [], total: 0, avatar: avatar };
-            }
-            
-            // Get labels (both PRs and issues have labels)
-            const labels = (item.labels || []).map(label => 
-                typeof label === 'string' ? label.toLowerCase() : label.name.toLowerCase()
-            );
-            
-            let points = 0;
-            let contributionType = 'unknown';
-
-            // Check for level labels first
-            const levelLabel = labels.find(l => l.startsWith("level") && pointsPerLevel[l]);
-            if (levelLabel) {
-                points = pointsPerLevel[levelLabel];
-                contributionType = levelLabel;
-            } else {
-                // Check for other matching labels
-                const matchedLabel = labels.find(l => pointsPerLevel[l]);
-                if (matchedLabel) {
-                    points = pointsPerLevel[matchedLabel];
-                    contributionType = matchedLabel;
-                } else {
-                    // Default points: PRs get 5, issues get 2
-                    points = isPR ? 5 : 2;
-                    contributionType = isPR ? 'pull_request' : 'issue';
-                }
-            }
-            
-            if (points > 0) {
-                data[user].contributions.push({
-                    title: item.title || 'Untitled',
-                    url: item.html_url || '#',
-                    points,
-                    type: contributionType
-                });
-                data[user].total += points;
-            }
-        });
-        return Object.entries(data);
-    }
-
-    // --- RENDERING FUNCTIONS ---
-    function updateStats(data) {
-        document.getElementById('totalContributors').textContent = data.length;
-        const totalContributions = data.reduce((acc, [, userData]) => acc + userData.contributions.length, 0);
-        document.getElementById('totalPRs').textContent = totalContributions;
-        const totalPoints = data.reduce((acc, [, userData]) => acc + userData.total, 0);
-        document.getElementById('totalPoints').textContent = totalPoints;
-    }
-
-    function renderTablePage(page) {
-        const tbody = document.querySelector("#pointsTable tbody");
-        tbody.innerHTML = "";
-        let dataToShow = filteredData ? filteredData : contributorsData;
-        
-        // Always sort a copy of the data
-        const sortedData = [...dataToShow].sort((a, b) => {
-            if (currentSort === 'points') return b[1].total - a[1].total;
-            if (currentSort === 'name') return a[0].localeCompare(b[0]);
-            if (currentSort === 'prs') return b[1].contributions.length - a[1].contributions.length;
-            return 0;
-        });
-
-        const startIdx = (page - 1) * perPage;
-        const endIdx = startIdx + perPage;
-        const pageData = sortedData.slice(startIdx, endIdx);
-
-        if (pageData.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 40px;">No contributors found matching your criteria.</td></tr>`;
-        } else {
-            pageData.forEach(([user, userData], idx) => {
-                const row = document.createElement("tr");
-                const actualRank = startIdx + idx + 1;
-                let rankHtml = actualRank;
-                if (currentSort === 'points') {
-                    if (actualRank === 1) rankHtml = `🥇 ${actualRank}`;
-                    else if (actualRank === 2) rankHtml = `🥈 ${actualRank}`;
-                    else if (actualRank === 3) rankHtml = `🥉 ${actualRank}`;
-                }
-                const contributionListHtml = userData.contributions.map(c => `<li><a href="${esc(c.url)}" target="_blank">🔀 ${esc(c.title)}</a> - <strong>${c.points} points</strong></li>`).join("");
-                row.innerHTML = `
-                    <td class="rank-cell">${rankHtml}</td>
-                    <td class="contributor-cell"><img class="contributor-avatar" src="${esc(userData.avatar)}" alt="${esc(user)}'s avatar"><span class="contributor-name">${esc(user)}</span></td>
-                    <td class="prs-cell"><details><summary class="pr-summary">View Contributions (${userData.contributions.length})</summary><ul class="pr-list">${contributionListHtml}</ul></details></td>
-                    <td class="points-cell">${userData.total}</td>
-                `;
-                tbody.appendChild(row);
-            });
-        }
-        renderPagination(sortedData.length);
-    }
-
-    function renderPagination(totalItems) {
-        const pagination = document.getElementById("pagination");
-        pagination.innerHTML = "";
-        const totalPages = Math.ceil(totalItems / perPage);
-        if (totalPages <= 1) return;
-
-        const prevBtn = document.createElement("button");
-        prevBtn.textContent = "← Previous";
-        prevBtn.className = "pagination-btn";
-        prevBtn.disabled = currentPage === 1;
-        prevBtn.onclick = () => { if (currentPage > 1) { currentPage--; renderTablePage(currentPage); } };
-
-        const nextBtn = document.createElement("button");
-        nextBtn.textContent = "Next →";
-        nextBtn.className = "pagination-btn";
-        nextBtn.disabled = currentPage === totalPages;
-        nextBtn.onclick = () => { if (currentPage < totalPages) { currentPage++; renderTablePage(currentPage); } };
-
-        const pageInfo = document.createElement("span");
-        pageInfo.className = "pagination-info";
-        pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
-
-        pagination.appendChild(prevBtn);
-        pagination.appendChild(pageInfo);
-        pagination.appendChild(nextBtn);
-    }
-
-    // --- EVENT HANDLERS & INITIALIZATION ---
-    function setupEventListeners() {
-        const searchInput = document.getElementById('searchUser');
-        const sortFilter = document.getElementById('sortFilter');
-        const searchBtn = document.getElementById('searchBtn');
-
-        const applyFilters = () => {
-            const searchTerm = searchInput.value.trim().toLowerCase();
-            if (searchTerm === "") {
-                filteredData = null; // Reset filter if search is cleared
-            } else {
-                filteredData = contributorsData.filter(([user]) => user.toLowerCase().includes(searchTerm));
-            }
-            currentPage = 1;
-            renderTablePage(currentPage);
-            updateStats(filteredData || contributorsData);
-        };
-        
-        searchBtn.addEventListener('click', applyFilters);
-        searchInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') applyFilters();
-        });
-        
-        sortFilter.addEventListener('change', (e) => {
-            currentSort = e.target.value;
-            currentPage = 1;
-            renderTablePage(currentPage);
-        });
-    }
-
-    async function init() {
-        const cacheKey = 'leaderboardData_AnimateItNow';
-        const cacheDuration = 30 * 60 * 1000; // 30 minutes
-        const cachedItem = sessionStorage.getItem(cacheKey);
-
-        if (cachedItem) {
-            const { timestamp, data } = JSON.parse(cachedItem);
-            if (new Date().getTime() - timestamp < cacheDuration) {
-                console.log("🚀 Loading data from cache!");
-                contributorsData = data;
-                updateStats(contributorsData);
-                renderTablePage(1);
-                setupEventListeners();
-                return;
-            }
-        }
-
-        try {
-            const token = getGitHubToken();
-            console.log(token ? "🔄 Fetching fresh data with token..." : "🔄 Fetching fresh data (unauthenticated - limited to 60/hour)...");
-            
-            // Fetch merged pull requests
-            const prUrl = `https://api.github.com/repos/${owner}/${repo}/pulls?state=closed&per_page=100`;
-            const allPRs = await fetchAllPages(prUrl);
-            const mergedPRs = allPRs.filter(pr => pr.merged_at);
-            
-            console.log(`📊 Found ${mergedPRs.length} merged PRs`);
-            
-            // Fetch closed issues for additional contribution tracking
-            let allIssues = [];
-            try {
-                const issuesUrl = `https://api.github.com/repos/${owner}/${repo}/issues?state=closed&per_page=100`;
-                allIssues = await fetchAllPages(issuesUrl);
-                // Filter out PRs (issues that are actually PRs have pull_request field)
-                const actualIssues = allIssues.filter(issue => !issue.pull_request);
-                console.log(`📋 Found ${actualIssues.length} closed issues`);
-            } catch (issueError) {
-                console.warn("⚠️ Could not fetch issues:", issueError);
-                // Continue with just PRs
-            }
-            
-            // Combine PRs and issues for calculation
-            const allContributions = [...mergedPRs, ...allIssues];
-            const data = calculateContributorData(allContributions);
-            
-            if (data.length === 0) {
-                document.querySelector("#pointsTable tbody").innerHTML = `
-                    <tr><td colspan="4" style="text-align:center;padding:40px;">
-                        <div style="font-size: 1.1rem; margin-bottom: 10px;">📭</div>
-                        <div>No contributions found yet! Be the first contributor!</div>
-                    </td></tr>
-                `;
-                updateStats([]);
-                setupEventListeners();
-                return;
-            }
-
-            contributorsData = data;
-            sessionStorage.setItem(cacheKey, JSON.stringify({ 
-                timestamp: new Date().getTime(), 
-                data 
-            }));
-            console.log(`✅ Data saved to cache! Found ${data.length} contributors`);
-
-            updateStats(contributorsData);
-            renderTablePage(1);
-            setupEventListeners();
-
-        } catch (error) {
-            console.error('❌ Error initializing leaderboard:', error);
-            
-            // Try to use expired cache if available
-            if (cachedItem) {
-                const { data } = JSON.parse(cachedItem);
-                console.warn("⚠️ Using expired cache due to API error");
-                contributorsData = data;
-                updateStats(contributorsData);
-                renderTablePage(1);
-                setupEventListeners();
-                return;
-            }
-            
-            const tbody = document.querySelector("#pointsTable tbody");
-            if (tbody) {
-                tbody.innerHTML = `
-                    <tr><td colspan="4" style="text-align: center; padding: 40px;">
-                        <div style="font-size: 3rem; margin-bottom: 20px;">⚠️</div>
-                        <div style="font-size: 1.2rem; font-weight: 600; color: #dc3545; margin-bottom: 10px;">Error Loading Data</div>
-                        <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 20px;">${esc(error.message)}</div>
-                        <button onclick="sessionStorage.removeItem('${cacheKey}'); location.reload();" 
-                                style="padding: 10px 20px; background: #6C63FF; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px;">
-                            Force Retry
-                        </button>
-                    </td></tr>
-                `;
-            }
-            
-            // Update stats to show zeros
-            updateStats([]);
-        }
-    }
-
-    document.addEventListener('DOMContentLoaded', init);
-    
-    function downloadCsv() {
-        const cell = v => { v = String(v); return '"' + (/^[=+@-]/.test(v) ? "'" + v : v).replace(/"/g, '""') + '"'; };
-        const rows = [['Contributor', 'Contributions', 'Points']].concat(
-            contributorsData.map(([name, d]) => [name, d.contributions.length, d.total]));
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(new Blob([rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
-        link.download = 'animateitnow-leaderboard.csv';
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    }
-</script>
-</body>
-
+    <script src="community.js"></script>
+  </body>
 </html>

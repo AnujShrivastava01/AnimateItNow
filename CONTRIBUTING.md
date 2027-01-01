@@ -39,7 +39,7 @@ Run `npm test`. It checks all of this and names what to fix.
 
 ## Change the site
 
-Pages take their colours, type and shapes from the tokens in [`designs.css`](designs.css). Check your change in at least two designs, light and dark, and at phone width. The tests check the contrast of every palette.
+Pages take their colours, type and shapes from the tokens in [`tokens.css`](tokens.css). Check your change in dark and light mode, and at phone width. The tests check the contrast of both palettes.
 
 ## Open a pull request
 

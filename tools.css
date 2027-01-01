@@ -2,12 +2,11 @@
 
 /* Consistent page headings */
 [data-page="playground"] .playground-title{
-  display: block; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1;
+  display: block; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1;
   margin: 0 0 16px; color: var(--text); background: none; -webkit-text-fill-color: currentColor; text-align: center;
 }
 [data-page="playground"] .playground-subtitle{ max-width: 640px; margin: 0 auto 32px; font-size: 1.12rem; color: var(--text-light); }
-[data-page="playground"] .playground-main { padding-top: calc(var(--header-height) + 56px); background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--primary) 15%, transparent), transparent 70%), var(--bg); }
-[data-page="playground"] .playground-main::before { display: none; }
+[data-page="playground"] .playground-main { padding-top: calc(var(--header-height) + 56px); }
 [data-page="playground"] .ds-eyebrow { margin-bottom: 20px; }
 
 /* Filter pills */
@@ -20,13 +19,13 @@
 
 /* Cards / surfaces */
 [data-page="playground"] .effect-card{
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: none;
+  background: var(--surface); border: var(--line) solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
   transition: var(--transition);
 }
 [data-page="playground"] .effect-card:hover{ box-shadow: var(--shadow-hover); border-color: var(--border-strong); }
 
 /* Opaque-hover page */
 [data-page="opaque_hover"] .main-content { padding-top: 0; }
-[data-page="opaque_hover"] .example-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: none; }
+[data-page="opaque_hover"] .example-card { background: var(--surface); border: var(--line) solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
 [data-page="opaque_hover"] .example-card:hover { box-shadow: var(--shadow-hover); }
 [data-page="opaque_hover"] .section-title { margin-bottom: 40px; }

@@ -228,7 +228,7 @@ root.addEventListener("click", () => {
 & { width: calc(240px * var(--scale)); padding: 18px; color: var(--ink); background: var(--paper); border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); border-radius: var(--radius); transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform var(--speed) ease-out; }
 &__art { height: 120px; background: radial-gradient(circle at 72% 35%, var(--c2) 0 22%, transparent 23%), var(--c); border-radius: calc(var(--radius) * 0.6); transform: translateZ(40px); }
 & h3 { margin: 18px 0 4px; font-size: 19px; line-height: 1.2; transform: translateZ(28px); }
-& p { margin: 0; font-size: 15px; line-height: 1.4; }`,
+& p { margin: 0; font-size: 15px; line-height: 1.4; transform: translateZ(28px); }`,
     `
 root.addEventListener("pointermove", (event) => {
   const box = root.getBoundingClientRect();
@@ -297,18 +297,27 @@ root.addEventListener("pointermove", (event) => {
     '<p class="&">{{label}}</p>',
     `
 & { margin: 0; font-size: calc(44px * var(--scale)); font-weight: 800; line-height: 1.3; color: var(--c); text-align: center; }
-& span { display: inline-block; white-space: pre; animation: ain-wave-text var(--speed) ease-in-out infinite; animation-delay: calc(var(--i) * var(--speed) * 0.05); }
+& b { display: inline-block; font-weight: inherit; }
+& span { display: inline-block; animation: ain-wave-text var(--speed) ease-in-out infinite; animation-delay: calc(var(--i) * var(--speed) * 0.05); }
 @keyframes ain-wave-text { 0%, 50%, 100% { transform: none; color: var(--c); } 25% { transform: translateY(-0.32em); color: var(--c2); } }`,
     `
 const text = root.textContent;
 root.setAttribute("aria-label", text);
-root.replaceChildren(...[...text].map((letter, i) => {
-  const span = document.createElement("span");
-  span.textContent = letter;
-  span.ariaHidden = "true";
-  span.style.setProperty("--i", i);
-  return span;
-}));`);
+root.textContent = "";
+let i = 0;
+// Each word is its own box, so a line can only break between words.
+for (const part of text.split(/( +)/)) {
+  if (!part.trim()) { root.append(part); i += part.length; continue; }
+  const word = document.createElement("b");
+  word.ariaHidden = "true";
+  for (const letter of part) {
+    const span = document.createElement("span");
+    span.textContent = letter;
+    span.style.setProperty("--i", i++);
+    word.append(span);
+  }
+  root.append(word);
+}`);
 
   add("typewriter", "Typewriter", "Text", "Types a line, waits, deletes it and starts again.",
     ["typewriter", "typing", "type", "cursor", "caret", "terminal", "text"], { label: "Hello, world", speed: 0.09, radius: 0 },
@@ -614,6 +623,202 @@ root.addEventListener("click", (event) => event.preventDefault()); // Remove onc
 &__track span { white-space: pre; }
 &:hover &__track { animation-play-state: paused; }
 @keyframes ain-marquee { to { transform: translateX(-50%); } }`);
+
+  /* ----------------------- Marquees, glass and foil ----------------------- */
+  add("logo-marquee", "Two-way chip marquee", "Backgrounds", "Two rows of chips run in opposite directions and pause on hover.",
+    ["two-way marquee", "chips", "logo marquee", "logo cloud", "logos", "tags", "marquee"], { label: "Design, Motion, Type, Colour, Code, Sound", speed: 22, radius: 999 },
+    '<div class="&"><div class="&__row"><span>{{label}}</span></div><div class="&__row"><span>{{label}}</span></div></div>',
+    `
+& { display: grid; gap: 14px; width: 100%; overflow: hidden; color: var(--ink); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+&__row { display: flex; width: max-content; animation: ain-chips var(--speed) linear infinite; }
+&__row:nth-child(2) { animation-direction: reverse; animation-duration: calc(var(--speed) * 1.25); }
+&:hover &__row { animation-play-state: paused; }
+&__row span { flex: none; margin-right: 14px; padding: calc(10px * var(--scale)) calc(20px * var(--scale)); font-size: calc(18px * var(--scale)); font-weight: 700; line-height: 1.3; background: color-mix(in srgb, var(--c) 14%, var(--paper)); border: 2px solid var(--c); border-radius: var(--radius); }
+&__row:nth-child(2) span { background: color-mix(in srgb, var(--c2) 24%, var(--paper)); border-color: var(--c2); }
+@keyframes ain-chips { to { transform: translateX(-50%); } }`,
+    `
+// Turns the comma-separated text into chips, then repeats them so the loop has no seam.
+[...root.children].forEach((row) => {
+  const words = row.textContent.split(",").map((word) => word.trim()).filter(Boolean);
+  const lap = [];
+  while (lap.length < 12) lap.push(...words);
+  row.replaceChildren(...[...lap, ...lap].map((word, index) => {
+    const chip = document.createElement("span");
+    chip.textContent = word;
+    if (index >= words.length) chip.setAttribute("aria-hidden", "true");
+    return chip;
+  }));
+});`);
+
+  add("tilt-wall", "3D marquee wall", "Backgrounds", "Columns of cards scroll past each other on a tilted plane.",
+    ["3d marquee", "marquee wall", "vertical marquee", "columns", "perspective wall", "wall"], { label: "Card wall", speed: 16, radius: 12 },
+    '<div class="&" role="img" aria-label="{{label}}"><div class="&__plane">' +
+      new Array(5).join('<div class="&__col">' + new Array(9).join("<i></i>") + "</div>") + "</div></div>",
+    `
+& { display: grid; place-items: center; width: 100%; height: calc(240px * var(--scale)); overflow: hidden; perspective: 700px; mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+&__plane { display: grid; grid-template-columns: repeat(4, 96px); gap: 14px; height: 420px; transform: rotateX(38deg) rotateZ(-24deg); }
+&__col { animation: ain-wall var(--speed) linear infinite; }
+&__col:nth-child(even) { animation-direction: reverse; animation-duration: calc(var(--speed) * 1.3); }
+& i { display: block; height: 74px; margin-bottom: 14px; background: linear-gradient(var(--ink) 0 0) 12px 48px / 44px 5px no-repeat, linear-gradient(var(--ink) 0 0) 12px 58px / 26px 5px no-repeat, linear-gradient(color-mix(in srgb, var(--c) 40%, var(--paper)) 40px, var(--paper) 0); border: 2px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: var(--radius); }
+& i:nth-child(4n + 2) { background-image: linear-gradient(var(--ink) 0 0), linear-gradient(var(--ink) 0 0), linear-gradient(var(--c2) 40px, var(--paper) 0); }
+& i:nth-child(4n + 3) { background-image: linear-gradient(var(--ink) 0 0), linear-gradient(var(--ink) 0 0), linear-gradient(var(--c) 40px, var(--paper) 0); }
+@keyframes ain-wall { to { transform: translateY(-50%); } }`);
+
+  add("film-strip", "Film strip", "Backgrounds", "Frames of a bouncing ball run past like film through a gate.",
+    ["film strip", "film", "movie", "frames", "cinema", "reel", "marquee"], { label: "Film strip of a bouncing ball", speed: 12, radius: 6 },
+    '<div class="&" role="img" aria-label="{{label}}"><div class="&__film">' + new Array(17).join("<i></i>") + "</div></div>",
+    `
+& { width: 100%; overflow: hidden; }
+&__film { display: flex; width: max-content; padding: 16px 0; background: repeating-linear-gradient(90deg, transparent 0 6px, var(--paper) 6px 16px, transparent 16px 20px) 0 5px / 100% 7px no-repeat, repeating-linear-gradient(90deg, transparent 0 6px, var(--paper) 6px 16px, transparent 16px 20px) 0 calc(100% - 5px) / 100% 7px no-repeat, var(--ink); animation: ain-film var(--speed) linear infinite; }
+& i { --y: 0px; position: relative; flex: none; width: calc(112px * var(--scale)); height: calc(84px * var(--scale)); margin-right: 8px; background: color-mix(in srgb, var(--c2) 30%, var(--paper)); border-radius: var(--radius); }
+& i::after { content: ""; position: absolute; left: 50%; bottom: calc(8px * var(--scale) + var(--y)); width: calc(26px * var(--scale)); height: calc(26px * var(--scale)); transform: translateX(-50%); background: var(--c); border-radius: 50%; }
+& i:nth-child(8n + 2), & i:nth-child(8n) { --y: calc(24px * var(--scale)); }
+& i:nth-child(8n + 3), & i:nth-child(8n + 7) { --y: calc(39px * var(--scale)); }
+& i:nth-child(8n + 4), & i:nth-child(8n + 6) { --y: calc(45px * var(--scale)); }
+& i:nth-child(8n + 5) { --y: calc(47px * var(--scale)); }
+& i:nth-child(8n + 1)::after { width: calc(36px * var(--scale)); height: calc(17px * var(--scale)); }
+@keyframes ain-film { to { transform: translateX(-50%); } }`);
+
+  add("meteors", "Meteor shower", "Backgrounds", "Streaks of light fall across a dark panel.",
+    ["meteor", "meteors", "shooting stars", "stars", "rain", "night sky", "background"], { label: "Look up", speed: 4, radius: 18 },
+    '<section class="&">' + new Array(10).join("<i></i>") + "<p>{{label}}</p></section>",
+    `
+& { position: relative; display: grid; place-items: center; width: 100%; height: calc(220px * var(--scale)); overflow: hidden; background: radial-gradient(120% 120% at 50% 110%, color-mix(in srgb, var(--c) 45%, #0b0e1c), #0b0e1c 70%); border-radius: var(--radius); }
+& i { position: absolute; top: -10%; left: calc(var(--n) * 13%); width: 110px; height: 2px; background: linear-gradient(90deg, var(--c2), transparent); border-radius: 2px; opacity: 0; transform: rotate(-52deg); animation: ain-meteor var(--speed) linear calc(var(--n) * var(--speed) * -0.37) infinite; }
+& i::before { content: ""; position: absolute; top: -1px; left: 0; width: 4px; height: 4px; background: #fff; border-radius: 50%; }
+& i:nth-child(1) { --n: 1; } & i:nth-child(2) { --n: 2; } & i:nth-child(3) { --n: 3; } & i:nth-child(4) { --n: 4; } & i:nth-child(5) { --n: 5; } & i:nth-child(6) { --n: 6; } & i:nth-child(7) { --n: 7; } & i:nth-child(8) { --n: 8; } & i:nth-child(9) { --n: 9; }
+& p { position: relative; margin: 0; padding: 16px; font-size: 24px; font-weight: 800; text-align: center; color: #fff; }
+@keyframes ain-meteor { 0% { opacity: 0; transform: rotate(-52deg) translateX(40px); } 8% { opacity: 1; } 45%, 100% { opacity: 0; transform: rotate(-52deg) translateX(-420px); } }`);
+
+  add("glass-card", "Frosted glass card", "Cards", "Coloured balls drift behind a pane of frosted glass.",
+    ["glass", "glassmorphism", "frosted", "blur card", "translucent", "card"], { label: "Frosted glass", speed: 9, radius: 22 },
+    '<article class="&"><i></i><i></i><div class="&__pane"><h3>{{label}}</h3><p>The pane blurs whatever passes behind it.</p></div></article>',
+    `
+& { position: relative; width: min(100%, calc(300px * var(--scale))); padding: 26px; color: var(--ink); }
+& i { position: absolute; width: 118px; height: 118px; background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--c) 35%, #fff), var(--c) 65%); border-radius: 50%; animation: ain-glass var(--speed) ease-in-out infinite alternate; }
+& i:nth-child(1) { top: 0; left: 0; }
+& i:nth-child(2) { right: 0; bottom: 0; width: 92px; height: 92px; background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--c2) 35%, #fff), var(--c2) 65%); animation-direction: alternate-reverse; animation-duration: calc(var(--speed) * 0.7); }
+&__pane { position: relative; padding: calc(24px * var(--scale)); background: color-mix(in srgb, var(--paper) 62%, transparent); backdrop-filter: blur(14px) saturate(1.5); border: 1px solid color-mix(in srgb, var(--paper) 80%, transparent); border-radius: var(--radius); box-shadow: 0 18px 36px -18px rgb(0 0 0 / 0.5); }
+& h3 { margin: 0 0 6px; font-family: inherit; font-size: calc(21px * var(--scale)); line-height: 1.25; color: inherit; }
+& p { margin: 0; font-size: 15px; line-height: 1.5; color: inherit; }
+@keyframes ain-glass { from { transform: translate(0, 0); } to { transform: translate(34px, 26px) scale(1.12); } }`);
+
+  add("holo-card", "Holographic foil card", "Cards", "Rainbow foil slides across the card as the pointer moves.",
+    ["holographic", "hologram", "foil", "rainbow", "iridescent", "trading card", "card"], { label: "Rare find", speed: 7, radius: 18 },
+    '<article class="&" tabindex="0"><div class="&__art"></div><h3>{{label}}</h3></article>',
+    `
+& { position: relative; overflow: hidden; width: calc(190px * var(--scale)); padding: 12px 12px 14px; color: var(--ink); background: var(--paper); border: 2px solid var(--c); border-radius: var(--radius); transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.2s; }
+&::after { content: ""; position: absolute; inset: -60%; background: repeating-linear-gradient(115deg, #ff9ed8 0 6%, #ffe28a 12%, #9df5d0 18%, #93c8ff 24%, #c9a4ff 30%, #ff9ed8 36%); mix-blend-mode: color-burn; opacity: 0.42; pointer-events: none; animation: ain-holo var(--speed) ease-in-out infinite alternate; }
+&__art { height: calc(120px * var(--scale)); background: radial-gradient(circle at 50% 120%, var(--c) 0 45%, transparent 46%), radial-gradient(circle at 74% 28%, #fff 0 11%, transparent 12%), color-mix(in srgb, var(--c2) 60%, #fff); border-radius: calc(var(--radius) * 0.55); }
+& h3 { margin: 10px 4px 0; font-family: inherit; font-size: calc(18px * var(--scale)); line-height: 1.3; color: inherit; }
+@keyframes ain-holo { from { transform: translate(-14%, -6%); } to { transform: translate(14%, 6%); } }`,
+    `
+root.addEventListener("pointermove", (event) => {
+  const box = root.getBoundingClientRect();
+  root.style.setProperty("--ry", ((event.clientX - box.left) / box.width - 0.5) * 26 + "deg");
+  root.style.setProperty("--rx", (0.5 - (event.clientY - box.top) / box.height) * 26 + "deg");
+});
+root.addEventListener("pointerleave", () => {
+  root.style.setProperty("--rx", "0deg");
+  root.style.setProperty("--ry", "0deg");
+});`);
+
+  add("text-ring", "Spinning text ring", "Text", "Words turn in a circle around a mark.",
+    ["text ring", "circular text", "text circle", "spinning text", "round text", "stamp", "badge"], { label: "Made by hand, one frame at a time", speed: 14, radius: 0 },
+    '<p class="&" role="img" aria-label="{{label}}"><span class="&__ring">{{label}}</span><b></b></p>',
+    `
+& { position: relative; display: grid; place-items: center; width: calc(190px * var(--scale)); height: calc(190px * var(--scale)); margin: 0; color: var(--ink); }
+&__ring { position: absolute; inset: 0; font-size: calc(17px * var(--scale)); font-weight: 800; line-height: 1; animation: ain-ring-text var(--speed) linear infinite; }
+&__ring i { position: absolute; top: 0; left: 50%; height: 50%; margin-left: -0.35em; width: 0.7em; font-style: normal; text-align: center; transform: rotate(var(--turn)); transform-origin: 50% 100%; }
+& b { width: 38%; height: 38%; background: var(--c); clip-path: polygon(50% 0, 60% 34%, 96% 22%, 70% 50%, 96% 78%, 60% 66%, 50% 100%, 40% 66%, 4% 78%, 30% 50%, 4% 22%, 40% 34%); }
+@keyframes ain-ring-text { to { transform: rotate(1turn); } }`,
+    `
+const ring = root.querySelector("span");
+const letters = [...(ring.textContent + "  ")];
+ring.replaceChildren(...letters.map((letter, index) => {
+  const box = document.createElement("i");
+  box.textContent = letter;
+  box.style.setProperty("--turn", index / letters.length + "turn");
+  return box;
+}));`);
+
+  add("gradient-text", "Flowing gradient text", "Text", "Two colours flow through the letters.",
+    ["gradient text", "flowing gradient", "colour text", "headline", "gradient heading", "text"], { label: "Colour in motion", speed: 5, radius: 0 },
+    '<p class="&">{{label}}</p>',
+    `
+& { margin: 0; padding: 0.1em 0; font-size: calc(44px * var(--scale)); font-weight: 800; line-height: 1.15; text-align: center; color: transparent; background: linear-gradient(90deg, var(--c), var(--c2), var(--c), var(--c2), var(--c)) 0 0 / 200% 100%; background-clip: text; -webkit-background-clip: text; animation: ain-flow var(--speed) linear infinite; }
+@keyframes ain-flow { from { background-position: 100% 0; } to { background-position: 0 0; } }`);
+
+  add("odometer", "Odometer digits", "Text", "Each digit rolls into place like a mileage counter.",
+    ["odometer", "rolling digits", "digits", "number ticker", "slot machine", "mileage"], { label: "24,816", speed: 1.8, radius: 10 },
+    '<p class="&" role="img" aria-label="{{label}}">{{label}}</p>',
+    `
+& { display: flex; gap: 4px; margin: 0; font-size: calc(46px * var(--scale)); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--ink); }
+&__slot { height: 1.2em; padding: 0 0.14em; overflow: hidden; color: var(--on); background: var(--c); border-radius: var(--radius); }
+&__reel { display: grid; transform: translateY(calc(var(--to) * -1.2em)); animation: ain-odometer var(--speed) cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--n) * 0.09s) backwards; }
+@keyframes ain-odometer { from { transform: translateY(0); } }`,
+    `
+root.replaceChildren(...[...root.textContent].map((character, index) => {
+  const slot = document.createElement("span");
+  if (!/[0-9]/.test(character)) { slot.textContent = character; return slot; }
+  const reel = document.createElement("span");
+  slot.className = "&__slot";
+  reel.className = "&__reel";
+  // Two full turns before the digit it stops on.
+  for (let digit = 0; digit <= 20 + Number(character); digit++) {
+    const line = document.createElement("span");
+    line.textContent = digit % 10;
+    reel.append(line);
+  }
+  reel.style.setProperty("--to", 20 + Number(character));
+  reel.style.setProperty("--n", index);
+  slot.append(reel);
+  return slot;
+}));`);
+
+  add("confetti-button", "Confetti button", "Buttons", "Paper confetti bursts out and falls when you press it.",
+    ["confetti", "celebrate", "party", "burst button", "success button", "button"], { label: "Celebrate", speed: 1.3, radius: 14 },
+    '<button class="&" type="button">{{label}}</button>',
+    `
+& { position: relative; padding: calc(15px * var(--scale)) calc(30px * var(--scale)); font-family: inherit; font-size: calc(17px * var(--scale)); font-weight: 800; line-height: 1.2; color: var(--on); background: var(--c); border: 0; border-radius: var(--radius); cursor: pointer; transition: transform 0.15s; }
+&:active { transform: scale(0.94); }
+&__bit { position: absolute; top: 50%; left: 50%; width: 9px; height: 13px; background: var(--c2); pointer-events: none; animation: ain-confetti var(--speed) cubic-bezier(0.15, 0.7, 0.5, 1) forwards; }
+&__bit:nth-child(3n) { background: var(--c); }
+&__bit:nth-child(3n + 1) { background: var(--ink); border-radius: 50%; }
+@keyframes ain-confetti { 45% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } 100% { opacity: 0; transform: translate(calc(var(--x) * 1.25), calc(var(--y) + 130px)) rotate(calc(var(--r) * 2)); } }`,
+    `
+root.addEventListener("click", () => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let n = 0; n < 26; n++) {
+    const bit = document.createElement("i");
+    const angle = Math.PI * (1 + Math.random());
+    const reach = 60 + Math.random() * 90;
+    bit.className = "&__bit";
+    bit.style.setProperty("--x", Math.cos(angle) * reach + "px");
+    bit.style.setProperty("--y", Math.sin(angle) * reach + "px");
+    bit.style.setProperty("--r", Math.random() * 720 - 360 + "deg");
+    bit.addEventListener("animationend", () => bit.remove());
+    root.append(bit);
+  }
+});`);
+
+  add("notify-stack", "Notification stack", "Feedback", "Messages pop in one by one with the newest on top.",
+    ["notification", "notifications", "stack", "inbox", "activity feed", "animated list", "feed"], { label: "New follower, Build passed, Comment added", speed: 7, radius: 16 },
+    '<ul class="&"><li>{{label}}</li></ul>',
+    `
+& { display: grid; gap: 10px; width: min(100%, calc(290px * var(--scale))); margin: 0; padding: 0; list-style: none; color: var(--ink); }
+& li { display: flex; align-items: center; gap: 12px; padding: calc(12px * var(--scale)) 16px; font-size: calc(16px * var(--scale)); font-weight: 700; line-height: 1.3; background: var(--paper); border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: var(--radius); box-shadow: 0 10px 20px -14px rgb(0 0 0 / 0.5); animation: ain-notify var(--speed) cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--n, 0) * 0.5s) infinite backwards; }
+& li::before { content: ""; flex: none; width: 26px; height: 26px; background: var(--c); border-radius: 9px; }
+& li:nth-child(even)::before { background: var(--c2); border-radius: 50%; }
+@keyframes ain-notify { 0% { opacity: 0; transform: translateY(-34px) scale(0.86); } 9%, 78% { opacity: 1; transform: none; } 86%, 100% { opacity: 0; transform: scale(0.92); } }`,
+    `
+const notes = root.textContent.split(",").map((note) => note.trim()).filter(Boolean).slice(0, 5);
+root.replaceChildren(...notes.map((note, index) => {
+  const item = document.createElement("li");
+  item.textContent = note;
+  item.style.setProperty("--n", notes.length - 1 - index);
+  return item;
+}));`);
 
   if (typeof module !== "undefined" && module.exports) module.exports = list;
   else scope.AIN_REGISTRY = list;

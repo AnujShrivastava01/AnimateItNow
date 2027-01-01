@@ -1,6 +1,5 @@
 /* Live stage, keyframe timeline and component tiles. Used by the homepage, library and studio. */
-.stagebox { overflow: hidden; background: var(--surface); border: var(--line) solid var(--border-strong); border-radius: var(--radius-lg); }
-[data-design="cel"] .stagebox { box-shadow: var(--shadow-card); }
+.stagebox { overflow: hidden; border-radius: var(--radius-lg); }
 .stagebox__name { margin: 0; padding: 12px 18px; font: 600 1rem/1.4 var(--font-sans); letter-spacing: 0; border-bottom: 1px solid var(--border); }
 .stagebox__view { position: relative; display: grid; height: 340px; color: var(--text); }
 .stagebox__host { display: grid; place-items: center; min-width: 0; padding: 24px; overflow: hidden; }
@@ -26,13 +25,13 @@
 .tl__note { margin: 0; font-size: 0.95rem; }
 
 /* Component tiles */
-.tile { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: var(--line) solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.tile { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--radius-lg); overflow: hidden; }
 .tile__view { display: grid; height: 230px; overflow: hidden; }
 .tile__host { min-width: 0; padding: 20px; overflow: hidden; }
 .tile__foot { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; margin-top: auto; padding: 14px 16px 16px; border-top: 1px solid var(--border); }
 .tile h3 { margin: 0; font: 700 1.05rem/1.3 var(--font-sans); letter-spacing: 0; }
 .tile h3 a { color: var(--text); }
 .tile h3 a:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
-.tile p { grid-column: 1 / -1; margin: 2px 0 0; font-size: 0.94rem; line-height: 1.45; }
+.tile p { grid-column: 1 / -1; min-height: 2lh; margin: 2px 0 0; font-size: 0.94rem; line-height: 1.45; }
 .tile__copy { min-height: 36px; padding: 6px 12px; font: 600 0.88rem var(--font-sans); color: var(--text); background: none; border: 1px solid var(--border-strong); border-radius: var(--btn-radius); cursor: pointer; }
 .tile__copy:hover { color: var(--on-primary); background: var(--primary); border-color: var(--primary); }

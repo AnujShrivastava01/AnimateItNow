@@ -1073,9 +1073,14 @@
         backdrop-filter: blur(8px);
       }
     </style>
-  </head>
+    <!-- site theme -->
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <script src="../site.js"></script>
+  <!-- /site theme -->
+</head>
 
-  <body class="light">
+  <body data-no-nav data-no-footer class="light">
     <nav class="navbar">
         <div class="nav-left">
             <img src="../images/logo.png" alt="AnimateItNow Logo" class="logo" />
@@ -1505,10 +1510,11 @@
       // Theme toggle functionality
       function setupThemeToggle() {
         const themeToggle = document.getElementById('theme-toggle');
+        if (!themeToggle) return;
         const themeIcon = themeToggle.querySelector('i');
         
         // Check for saved theme preference, default to light
-        const savedTheme = localStorage.getItem('theme') || 'light';
+        const savedTheme = localStorage.getItem('theme') || document.documentElement.getAttribute('data-theme') || 'light';
         // Apply theme classes/attributes without wiping other classes
         document.body.classList.toggle('dark', savedTheme === 'dark');
         document.body.classList.toggle('light', savedTheme !== 'dark');
@@ -1538,6 +1544,7 @@
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.querySelector('.nav-links');
         
+        if (!hamburger || !navLinks) return;
         hamburger.addEventListener('click', () => {
           navLinks.classList.toggle('active');
           hamburger.classList.toggle('active');
@@ -1696,6 +1703,7 @@
         const elHours = document.getElementById('cd-hours');
         const elMinutes = document.getElementById('cd-minutes');
         const elSeconds = document.getElementById('cd-seconds');
+        if (!elDays || !elHours || !elMinutes || !elSeconds) return;
         const live = document.getElementById('cd-live');
 
         function pad(n) { return n.toString().padStart(2, '0'); }

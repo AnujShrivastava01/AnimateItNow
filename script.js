@@ -196,7 +196,6 @@ window.addEventListener("DOMContentLoaded", () => {
   function setTheme(dark) {
     const newIcon = dark ? "sun" : "moon"
     body.classList.toggle("dark", dark) // Use 'dark' class for consistency
-    localStorage.setItem("theme", dark ? "dark" : "light")
     // Replace icon completely
     if (themeToggle) {
       themeToggle.innerHTML = `<i data-lucide="${newIcon}"></i>`
@@ -209,13 +208,15 @@ window.addEventListener("DOMContentLoaded", () => {
   
   // 🧠 Load saved theme with fallback
   const savedTheme = localStorage.getItem("theme")
-  setTheme(savedTheme === "dark")
+  // Nothing saved yet: keep what site.js chose from the system setting, and do not save it
+  setTheme((savedTheme || document.documentElement.getAttribute("data-theme")) === "dark")
   
   // 🖱️ Add theme toggle event listener
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
       const isDark = body.classList.contains("dark")
       setTheme(!isDark)
+      localStorage.setItem("theme", isDark ? "light" : "dark")
     })
   }
 })

@@ -6,21 +6,18 @@
 
   var STORAGE_KEY = "animateItNowCode";
 
-  var STARTER = {
-    html:
-      '<div class="stage">\n' +
-      '  <h1>Welcome to AnimateItNow</h1>\n' +
-      '  <div class="box"></div>\n' +
-      '  <button id="animateBtn">Animate</button>\n' +
-      '</div>',
-    css:
-      'body {\n' +
+  // The starter project opens in the colours of the current site design.
+  var styles = getComputedStyle(document.documentElement);
+  function token(name) { return styles.getPropertyValue(name).trim(); }
+
+  function starterCss() {
+    return 'body {\n' +
       '  margin: 0;\n' +
       '  min-height: 100vh;\n' +
       '  display: grid;\n' +
       '  place-items: center;\n' +
       '  font-family: system-ui, sans-serif;\n' +
-      '  background: linear-gradient(135deg, #6366f1, #8b5cf6);\n' +
+      '  background: ' + token("--bg") + ';\n' +
       '}\n\n' +
       '.stage {\n' +
       '  display: grid;\n' +
@@ -28,13 +25,13 @@
       '  justify-items: center;\n' +
       '  padding: 40px;\n' +
       '  text-align: center;\n' +
-      '  color: #fff;\n' +
+      '  color: ' + token("--text") + ';\n' +
       '}\n\n' +
       '.box {\n' +
       '  width: 96px;\n' +
       '  height: 96px;\n' +
       '  border-radius: 24px;\n' +
-      '  background: #fff;\n' +
+      '  background: ' + token("--accent") + ';\n' +
       '  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.6s;\n' +
       '}\n\n' +
       '.box.animated {\n' +
@@ -44,12 +41,22 @@
       'button {\n' +
       '  padding: 12px 28px;\n' +
       '  font: 600 1rem system-ui, sans-serif;\n' +
-      '  color: #4338ca;\n' +
-      '  background: #fff;\n' +
+      '  color: ' + token("--btn-text") + ';\n' +
+      '  background: ' + token("--btn-bg") + ';\n' +
       '  border: 0;\n' +
       '  border-radius: 999px;\n' +
       '  cursor: pointer;\n' +
-      '}',
+      '}';
+  }
+
+  var STARTER = {
+    html:
+      '<div class="stage">\n' +
+      '  <h1>Welcome to AnimateItNow</h1>\n' +
+      '  <div class="box"></div>\n' +
+      '  <button id="animateBtn">Animate</button>\n' +
+      '</div>',
+    css: starterCss(),
     js:
       "document.getElementById('animateBtn').addEventListener('click', function () {\n" +
       "  document.querySelector('.box').classList.toggle('animated');\n" +
@@ -123,6 +130,15 @@
       el.selectionStart = el.selectionEnd = s + 2;
       schedule();
     });
+  });
+
+  // Until you change its CSS, the starter follows the design and its light or dark mode.
+  window.addEventListener("themeChanged", function () {
+    var untouched = areas.css.value === STARTER.css;
+    STARTER.css = starterCss();
+    if (!untouched || areas.css.value === STARTER.css) return;
+    areas.css.value = STARTER.css;
+    run();
   });
 
   document.getElementById("runBtn").addEventListener("click", run);

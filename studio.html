@@ -8,30 +8,33 @@
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="design-system.css" />
+    <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="designs.css" />
     <link rel="stylesheet" href="stage.css" />
     <link rel="stylesheet" href="studio.css" />
     <script src="site.js"></script>
   </head>
-  <body>
+  <body class="studio-page">
     <main id="main" class="studio">
       <h1 class="sr-only">Component studio</h1>
 
       <section class="studio__side" aria-label="Describe and adjust">
         <form id="promptForm" class="ask">
           <label for="prompt">Describe a component</label>
-          <textarea id="prompt" rows="3" maxlength="2000" placeholder="A slow wave loader in cobalt and marigold"></textarea>
+          <textarea id="prompt" rows="2" maxlength="2000" placeholder="A slow wave loader in cobalt and marigold"></textarea>
 
           <fieldset class="ask__engine">
             <legend class="sr-only">How to build it</legend>
             <label><input type="radio" name="engine" value="local" checked /><span>Built in</span></label>
-            <label><input type="radio" name="engine" value="claude" /><span>Claude</span></label>
+            <label><input type="radio" name="engine" value="ai" /><span>AI, any idea</span></label>
           </fieldset>
           <p class="ask__hint" id="engineHint"></p>
 
-          <div id="claudeOptions" class="ask__claude" hidden>
-            <label for="apiKey">Your Claude API key</label>
-            <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" />
+          <div id="aiOptions" class="ask__claude" hidden>
+            <label for="provider">AI service</label>
+            <select id="provider"></select>
+            <div class="ask__key"><label for="apiKey" id="keyLabel">Your API key</label> <a id="keyLink" target="_blank" rel="noopener">Get a key</a></div>
+            <input id="apiKey" type="password" autocomplete="off" spellcheck="false" />
             <label for="model">Model</label>
             <select id="model"></select>
             <label class="ask__check"><input type="checkbox" id="refine" /> Change the current component instead of starting over</label>

@@ -1,0 +1,55 @@
+/* ==========================================================================
+   AnimateItNow: the palette, type and shapes of the site, dark and light.
+
+   Near black or white, black or white buttons, quiet grey cards and one violet.
+   site.js sets <html data-theme>: dark until the visitor picks light. This file
+   only sets custom properties, so it is safe next to any other CSS: the template
+   demos use it on their own. tests/theme.test.js checks the contrast.
+   ========================================================================== */
+
+/* ---------- Dark ---------- */
+:root, :root body {
+  --font-display: "Geist"; --font-sans: "Geist", system-ui, sans-serif; --font-mono: "Geist Mono", ui-monospace, Consolas, monospace; --display-weight: 500; --display-spacing: -0.042em;
+  --radius-sm: 8px; --radius: 10px; --radius-lg: 18px; --radius-xl: 24px; --btn-radius: 10px;
+  --bg: #0b0b0c; --bg-secondary: #131315; --bg-tertiary: #242427; --surface: #141416; --surface-raised: #1b1b1d;
+  --text: #fafafa; --text-light: #b4b4bb; --text-muted: #a4a4ab; --border: #222225; --border-strong: #3f3f45;
+  --primary: #fafafa; --primary-dark: #d8d8dd; --on-primary: #0b0b0c; --accent: #a78bfa; --on-accent: #140a2e;
+  --btn-bg: #fafafa; --btn-bg-2: #ffffff; --btn-text: #0b0b0c;
+  --footer-bg: #0b0b0c; --footer-text: #a4a4ab; --footer-strong: #fafafa;
+  --shadow-card: none; --shadow-float: 0 24px 60px -20px rgb(0 0 0 / 0.8);
+}
+/* ---------- Light ---------- */
+:root[data-theme="light"], :root[data-theme="light"] body {
+  --bg: #ffffff; --bg-secondary: #f7f7f8; --bg-tertiary: #e8e8eb; --surface: #f4f4f5; --surface-raised: #ececee;
+  --text: #0b0b0c; --text-light: #4b4b53; --text-muted: #5d5d66; --border: #e2e2e6; --border-strong: #c3c3ca;
+  --primary: #0b0b0c; --primary-dark: #2f2f35; --on-primary: #ffffff; --accent: #6d3fe0; --on-accent: #ffffff;
+  --btn-bg: #0b0b0c; --btn-bg-2: #1b1b1d; --btn-text: #ffffff;
+  --footer-bg: #ffffff; --footer-text: #4b4b53; --footer-strong: #0b0b0c;
+  --shadow-float: 0 24px 60px -24px rgb(11 11 12 / 0.3);
+}
+
+/* ---------- The same in both, and read by the template demos ---------- */
+:root, :root body {
+  --display-width: 100%; --line: 1px; --panel: var(--surface); --panel-line: var(--border); --btn-shadow: none; --btn-line: transparent;
+}
+
+/* ---------- Names used by older page CSS ---------- */
+:root, :root body {
+  --brand-50: color-mix(in srgb, var(--primary) 9%, var(--surface));
+  --brand-100: color-mix(in srgb, var(--primary) 22%, var(--surface));
+  --brand-400: var(--primary); --brand-500: var(--primary); --brand-600: var(--primary-dark); --brand-700: var(--primary-dark);
+  --primary-light: var(--primary); --primary-hover: var(--primary-dark); --primary-color: var(--primary);
+  --secondary: var(--accent); --secondary-color: var(--accent); --accent-color: var(--accent);
+  --violet-500: var(--primary); --cyan-500: var(--accent); --pink-500: var(--accent);
+  --grad-brand: linear-gradient(var(--primary), var(--primary));
+  --grad-cool: linear-gradient(var(--primary), var(--primary));
+  --grad-text: linear-gradient(currentColor, currentColor);
+  --ring: color-mix(in srgb, var(--primary) 40%, transparent);
+  --bg-glass: var(--surface); --card-bg: var(--surface); --nav-bg: var(--bg);
+  --background-primary: var(--bg); --background-secondary: var(--bg-secondary); --background-tertiary: var(--bg-tertiary);
+  --text-color: var(--text); --text-primary: var(--text); --text-secondary: var(--text-light); --border-color: var(--border);
+  --input-bg: var(--surface); --input-text: var(--text); --filter-active: var(--primary); --filter-text: var(--text-light); --filter-bg: var(--surface);
+  --shadow-xs: none; --shadow-sm: none; --shadow: var(--shadow-card); --shadow-hover: var(--shadow-card); --shadow-glow: none;
+  --shadow-lg: var(--shadow-float);
+  --border-radius: var(--radius);
+}

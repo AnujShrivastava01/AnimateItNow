@@ -26,7 +26,7 @@
     frame.setAttribute("sandbox", "allow-scripts");
     frame.title = "Preview of generated component";
     frame.srcdoc = '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:">' +
-      "<style>html{color-scheme:" + (dark ? "dark" : "light") + "}body{min-height:100vh;margin:0;display:grid;place-items:center;font-family:system-ui,sans-serif;background:" + (dark ? "#0f1322" : "#f1f3f8") + "}</style><style>" +
+      "<style>html{color-scheme:" + (dark ? "dark" : "light") + "}body{min-height:100vh;margin:0;display:grid;place-items:center;font-family:system-ui,sans-serif;background:" + (dark ? "#0e0e10" : "#f4f5f7") + "}</style><style>" +
       code.css.replace(/<\/style/gi, "<\\/style") + "</style>" + code.html + "<script>" + code.js.replace(/<\/script/gi, "<\\/script") + "</" + "script>";
     host.replaceChildren(frame);
     return frame;
@@ -38,7 +38,7 @@
     "flip-card": "Hover or focus it.", "fan-cards": "Hover or focus it.", "reveal-card": "Hover or focus it.", "scramble-text": "Hover it to play it again.",
     "typewriter": "It types on its own.", "counter": "Press play to count again.", "tooltip": "Hover or focus the button.", "menu-morph": "Press it.", "dock": "Run your pointer along it.",
     "line-menu": "Hover a link.", "slide-tabs": "Choose a tab.", "accordion": "Open a question.", "toggle": "Switch it.", "check-draw": "Tick it.",
-    "float-field": "Click into the field.", "search-expand": "Hover or focus it.", "rating": "Choose a star."
+    "float-field": "Click into the field.", "search-expand": "Hover or focus it.", "rating": "Choose a star.", "confetti-button": "Press it.", "odometer": "Press play to roll it again."
   };
 
   function timeline(host) {
@@ -81,7 +81,8 @@
 
     function place(ms) {
       var t = length ? (ms % length) / length : 0;
-      host.style.setProperty("--at", t);
+      // Only on the playhead: on the panel it would restyle every keyframe mark, every frame.
+      head.style.setProperty("--at", t);
       scrub.value = Math.round(t * 1000);
       time.textContent = ((ms % length || 0) / 1000).toFixed(2) + "s";
     }
@@ -129,7 +130,7 @@
         note.textContent = still ? "Your system asks for reduced motion, so previews stay still." : id && HINT[id] ? "This one reacts to you. " + HINT[id] : "No looping keyframes here, so there is nothing to scrub.";
         playBtn.setAttribute("aria-label", "Replay");
         playBtn.firstElementChild.className = "fas fa-rotate-right";
-        host.style.removeProperty("--at");
+        head.style.removeProperty("--at");
         return;
       }
       draw();
@@ -193,5 +194,5 @@
   }, { rootMargin: "120px" });
   function observe(el, fn) { if (watcher) { seen.set(el, fn); watcher.observe(el); } else fn(true); }
 
-  scope.AINStage = { tile: tile, mount: mount, sandbox: sandbox, timeline: timeline, copyFrom: copyFrom };
+  scope.AINStage = { tile: tile, observe: observe, mount: mount, sandbox: sandbox, timeline: timeline, copyFrom: copyFrom };
 })(window);

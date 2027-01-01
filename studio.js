@@ -8,10 +8,7 @@
   var tabsBox = document.querySelector(".code__tabs");
   var component = null, params = {}, generated = null, tab = "HTML", running = null;
 
-  var HINTS = {
-    local: "Matches your words to " + E.registry.length + " library components. Free, instant and offline.",
-    claude: "Writes something new. Runs on your own API key, which goes only to Anthropic and is forgotten when you close this page."
-  };
+  var LOCAL_HINT = "Matches your words to " + E.registry.length + " library components. Free, instant and offline.";
 
   /* ---------- Output ---------- */
   function current() {
@@ -94,7 +91,7 @@
     var q = new URLSearchParams();
     q.set("id", component.id);
     ["c", "c2", "speed", "radius", "scale", "label"].forEach(function (k) { if (params[k] != null) q.set(k, params[k]); });
-    if (params.dark) q.set("dark", "1");
+    q.set("dark", params.dark ? "1" : "0");
     return "#" + q.toString();
   }
   function render(keepControls) {
@@ -123,31 +120,34 @@
   function buildLocal(text) {
     var r = E.interpret(text);
     if (!r.component) {
-      say("Nothing in the library matches that. Try one of these, or switch to Claude to have it written from scratch.", true);
-      offer(["wave-loader", "tilt-card", "slide-tabs", "toast"].map(E.get), "");
+      say("Nothing in the library matches that. AI can write it from scratch, or start from one of these.", true);
+      offer(["wave-loader", "tilt-card", "logo-marquee", "toast"].map(E.get), "");
+      var write = document.createElement("button");
+      write.type = "button"; write.className = "is-main"; write.textContent = "Write it with AI, free";
+      write.addEventListener("click", function () { useAI(); offer([], ""); say("Paste a key, then press Build it."); $("apiKey").focus(); });
+      $("also").prepend(write);
       return;
     }
-    component = r.component; params = r.params; generated = null;
+    component = r.component; params = Object.assign({ dark: !!params.dark }, r.params); generated = null;
     say("Understood: " + r.read.join(", ").toLowerCase() + ".");
     offer(r.alternatives, "Also close: ");
     render();
   }
 
-  function buildWithClaude(text) {
-    var key = $("apiKey").value.trim(), btn = $("buildBtn");
+  function buildWithAI(text) {
+    var btn = $("buildBtn"), p = provider(), key = $("apiKey").value.trim();
     if (running) { running.abort(); return; }
-    if (!key) { say("Paste a Claude API key to use this option. You can create one in the Claude Console.", true); $("apiKey").focus(); return; }
+    if (!ai) { say(aiError || "The AI options are still loading. Try again in a moment.", true); return; }
+    if (!key) { say("Paste your " + p.name + " API key first. " + (p.free ? "“Get a free key” takes about a minute." : ""), true); $("apiKey").focus(); return; }
     var me = running = new AbortController();
     btn.textContent = "Stop";
     offer([], "");
-    say("Claude is planning the component.");
+    say(p.name + " is planning the component.");
     var refine = $("refine").checked ? current() : null;
     if (refine && !generated) refine = { html: refine.html, css: refine.css, js: E.pageScript(refine) };
-    import("./claude.js").then(function (m) {
-      return m.generate({
-        apiKey: key, model: $("model").value, prompt: text, current: refine, signal: me.signal,
-        onProgress: function (n) { say("Writing code, " + n.toLocaleString() + " characters so far."); }
-      });
+    ai.generate({
+      provider: p.id, apiKey: key, model: $("model").value, prompt: text, current: refine, signal: me.signal,
+      onProgress: function (n) { say("Writing code, " + n.toLocaleString() + " characters so far."); }
     }).then(function (result) {
       generated = result;
       render();
@@ -156,19 +156,49 @@
       .finally(function () { running = null; btn.textContent = "Build it"; });
   }
 
+  /* ---------- AI service ---------- */
+  // Keys live in this object while the page is open and are never saved.
+  var ai = null, aiError = "", keys = {}, shown = "";
+  function provider() { return ai.PROVIDERS.find(function (p) { return p.id === $("provider").value; }); }
+  function showProvider() {
+    if (shown) keys[shown] = $("apiKey").value;
+    var p = provider();
+    shown = p.id;
+    $("apiKey").value = keys[p.id] || "";
+    $("apiKey").placeholder = p.keyHint;
+    $("keyLabel").textContent = "Your " + p.name + " API key";
+    $("keyLink").textContent = p.free ? "Get a free key" : "Get a key";
+    $("keyLink").href = p.keys;
+    $("model").replaceChildren.apply($("model"), p.models.map(function (m) { return new Option(m.name, m.id); }));
+    showEngine();
+  }
+  $("provider").addEventListener("change", showProvider);
+  import("./ai.js").then(function (m) {
+    ai = m;
+    m.PROVIDERS.forEach(function (p) { $("provider").add(new Option(p.name + (p.free ? ", free" : ", paid"), p.id)); });
+    showProvider();
+  }).catch(function () {
+    aiError = "The AI options could not load. Check your connection and reload the page.";
+    showEngine();
+  });
+
   function engine() { return document.querySelector('input[name="engine"]:checked').value; }
   function showEngine() {
-    $("engineHint").textContent = HINTS[engine()];
-    $("claudeOptions").hidden = engine() !== "claude";
+    var on = engine() === "ai";
+    $("engineHint").textContent = !on ? LOCAL_HINT : ai ? provider().note + " Your key goes only to " + provider().name + " and is forgotten when you close this page." : aiError;
+    $("aiOptions").hidden = !on || !ai;
+  }
+  function useAI() {
+    document.querySelector('input[name="engine"][value="ai"]').checked = true;
+    showEngine();
   }
   document.querySelectorAll('input[name="engine"]').forEach(function (r) { r.addEventListener("change", showEngine); });
-  [["claude-opus-5-6", "Opus 5.6"], ["claude-sonnet-5-6", "Sonnet 5.6"], ["claude-haiku-5-5", "Haiku 5.5"]].forEach(function (m) { $("model").add(new Option(m[1], m[0])); });
 
   $("promptForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var text = prompt.value.trim();
     if (!text && !running) { say("Describe what you want first.", true); prompt.focus(); return; }
-    if (engine() === "claude") buildWithClaude(text); else buildLocal(text);
+    if (engine() === "ai") buildWithAI(text); else buildLocal(text);
   });
   prompt.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("promptForm").requestSubmit(); }
@@ -187,7 +217,7 @@
     clearTimeout(timer);
     timer = setTimeout(function () { render(true); }, 60);
   });
-  $("resetBtn").addEventListener("click", function () { params = {}; render(); });
+  $("resetBtn").addEventListener("click", function () { params = { dark: darkPage() }; render(); });
 
   /* ---------- Export ---------- */
   $("copyBtn").addEventListener("click", function () { S.copyFrom(this, files()[tab]); });
@@ -206,23 +236,33 @@
       if (localStorage.getItem("animateItNowCode") && !window.confirm("The editor has saved code in it. Replace that with this component?")) return;
       localStorage.setItem("animateItNowCode", JSON.stringify({
         html: b.html, js: all.JavaScript || "",
-        css: "body { min-height: 100vh; margin: 0; display: grid; place-items: center; font-family: system-ui, sans-serif; background: " + (params.dark ? "#0f1322" : "#f1f3f8") + "; }\n\n" + b.css
+        css: "body { min-height: 100vh; margin: 0; display: grid; place-items: center; font-family: system-ui, sans-serif; background: " + (params.dark ? "#0e0e10" : "#f4f5f7") + "; }\n\n" + b.css
       }));
       location.href = "editor.html";
     } catch (e) { say("This browser blocks storage, so the editor can't receive the code. Copy it instead.", true); }
   });
 
   /* ---------- Start ---------- */
+  // The preview starts on the same kind of background as the page.
+  function darkPage() { return document.documentElement.dataset.theme === "dark"; }
   function fromHash() {
     var q = new URLSearchParams(location.hash.slice(1));
+    if (q.get("ai")) { prompt.value = q.get("ai"); useAI(); say("Paste a key, then press Build it."); }
     if (q.get("p")) { prompt.value = q.get("p"); buildLocal(prompt.value); if (component) return; }
     component = E.get(q.get("id")) || E.get("wave-loader");
     params = {}; generated = null;
     ["c", "c2", "label"].forEach(function (k) { if (q.get(k)) params[k] = q.get(k); });
     ["speed", "radius", "scale"].forEach(function (k) { if (q.get(k) && !isNaN(q.get(k))) params[k] = Number(q.get(k)); });
-    if (q.get("dark")) params.dark = true;
+    params.dark = q.get("dark") ? q.get("dark") === "1" : darkPage();
     render();
   }
+  var pageMode = document.documentElement.dataset.theme;
+  window.addEventListener("themeChanged", function (e) {
+    if (e.detail.mode === pageMode) return;
+    pageMode = e.detail.mode;
+    params.dark = darkPage();
+    if (component || generated) render();
+  });
   window.addEventListener("hashchange", fromHash);
   showEngine();
   fromHash();

@@ -1,7 +1,6 @@
 // The Claude path with a fake network. No key and no request leaves the machine.
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import { generate, MODELS } from "../claude.js";
 
 const good = { name: "Glow", html: '<div class="g">Hi</div>', css: ".g{}", js: "" };
@@ -47,9 +46,4 @@ test("problems become plain messages", async () => {
   await assert.rejects(run(stream('{"name":', "max_tokens")), /too long/);
   await assert.rejects(run(stream("not json")), /usable component/);
   await assert.rejects(run(stream('{"name":"x"}')), /usable component/);
-});
-
-test("the studio offers the same models", () => {
-  const studio = fs.readFileSync(new URL("../studio.js", import.meta.url), "utf8");
-  for (const m of MODELS) assert.ok(studio.includes(`"${m.id}"`), m.id);
 });

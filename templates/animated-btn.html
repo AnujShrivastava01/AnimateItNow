@@ -1144,9 +1144,14 @@
             50% { transform: translateX(-50%) translateY(-20px); opacity: 0.5; }
         }
     </style>
+  <!-- site theme -->
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <script src="../site.js"></script>
+  <!-- /site theme -->
 </head>
 
-<body>
+<body data-no-nav data-no-footer>
    <nav class="navbar scroll-fade">
       <div class="nav-left">
         <img src="../images/logo.png" alt="AnimateItNow Logo" class="logo" />
@@ -2536,7 +2541,7 @@ magneticBtn.addEventListener('mouseleave', () => {
 
         // Initialize theme
         function initTheme() {
-            const savedTheme = localStorage.getItem('theme') || 'dark';
+            const savedTheme = localStorage.getItem('theme') || document.documentElement.getAttribute('data-theme') || 'dark';
             document.documentElement.setAttribute('data-theme', savedTheme);
         }
 
