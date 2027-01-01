@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { pointsFor, rank } from "../scripts/github-stats.mjs";
+import { loadStats, pointsFor, rank } from "../scripts/github-stats.mjs";
 import handler from "../netlify/functions/community.mjs";
 
 const SECRET = "test-token-that-must-not-leak";
@@ -22,6 +22,20 @@ test("only merged pull requests and real issues from people count", () => {
     [{ number: 2, title: "b", user: user("bob"), pull_request: {}, labels: [] }, { number: 4, title: "d", user: user("bob"), labels: [] }, { number: 5, title: "e", user: user("bob"), labels: [{ name: "outdated" }, { name: "enhancement" }] }],
   );
   assert.deepEqual(people.map((p) => [p.login, p.commits, p.points, p.work.length]), [["ann", 9, 5, 1], ["bob", 0, 2, 1]]);
+});
+
+test("every page of issues counts, without a page total from GitHub", async (t) => {
+  const real = globalThis.fetch;
+  t.after(() => { globalThis.fetch = real; });
+  globalThis.fetch = async (url) => {
+    const { pathname, searchParams } = new URL(url), page = Number(searchParams.get("page"));
+    if (!searchParams.has("page")) return Response.json({ stargazers_count: 1, forks_count: 2 });
+    const size = pathname.endsWith("/issues") ? Math.max(0, Math.min(100, 1750 - (page - 1) * 100)) : 0;
+    return Response.json(Array.from({ length: size }, (_, i) => ({ number: (page - 1) * 100 + i, title: "x", user: user("ann"), labels: [] })));
+  };
+  const { people } = await loadStats();
+  assert.equal(people[0].work.length, 1750);
+  assert.equal(new Set(people[0].work.map(([number]) => number)).size, 1750);
 });
 
 test("the function uses the token but never returns it", async (t) => {

@@ -3,7 +3,8 @@
  * Runs on a server or in a terminal, never in the browser, so the token stays private.
  */
 const REPO = "AnujShrivastava01/AnimateItNow";
-const MAX_PAGES = 30;
+const MAX_PAGES = 60;
+const BATCH = 6;
 
 export const POINTS = { level1: 3, level2: 7, level3: 10, "good first issue": 2, bug: 5, enhancement: 8, documentation: 4, hacktoberfest: 3 };
 
@@ -38,21 +39,23 @@ export async function loadStats(token) {
   const get = async (path) => {
     const response = await fetch(`https://api.github.com/repos/${REPO}${path}`, { headers });
     if (!response.ok) throw new Error(`GitHub returned ${response.status} for ${path || "the repository"}`);
-    return { data: await response.json(), link: response.headers.get("link") ?? "" };
+    return response.json();
   };
-  // The first page says how many there are, so the rest can load together.
+  // GitHub gives no page count for issues, so read a few pages at a time until one is not full.
   const all = async (path) => {
-    const page = (n) => get(`${path}${path.includes("?") ? "&" : "?"}per_page=100&page=${n}`);
-    const first = await page(1);
-    const last = Math.min(Number(/[?&]page=(\d+)[^>]*>; rel="last"/.exec(first.link)?.[1] ?? 1), MAX_PAGES);
-    const rest = await Promise.all(Array.from({ length: last - 1 }, (_, i) => page(i + 2)));
-    return [first, ...rest].flatMap((r) => r.data);
+    const rows = [];
+    for (let start = 1; start <= MAX_PAGES; start += BATCH) {
+      const pages = await Promise.all(Array.from({ length: BATCH }, (_, i) => get(`${path}${path.includes("?") ? "&" : "?"}per_page=100&page=${start + i}`)));
+      rows.push(...pages.flat());
+      if (pages.some((page) => page.length < 100)) break;
+    }
+    return rows;
   };
   const [repo, contributors, pulls, issues] = await Promise.all([get(""), all("/contributors"), all("/pulls?state=closed"), all("/issues?state=closed")]);
   return {
     updated: new Date().toISOString(),
-    stars: repo.data.stargazers_count,
-    forks: repo.data.forks_count,
+    stars: repo.stargazers_count,
+    forks: repo.forks_count,
     merged: pulls.filter((p) => p.merged_at).length,
     people: rank(contributors, pulls, issues),
   };
