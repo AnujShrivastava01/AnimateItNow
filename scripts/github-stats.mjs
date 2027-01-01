@@ -27,7 +27,9 @@ export function rank(contributors, pulls, issues) {
   };
   pulls.filter((p) => p.merged_at).forEach((p) => add(p, true));
   // GitHub lists pull requests as issues too.
-  issues.filter((i) => !i.pull_request).forEach((i) => add(i, false));
+  // An "outdated" issue was closed because the site changed, not because it was solved.
+  const outdated = (i) => (i.labels ?? []).some((l) => String(l.name ?? l).toLowerCase() === "outdated");
+  issues.filter((i) => !i.pull_request && !outdated(i)).forEach((i) => add(i, false));
   return [...people.values()].sort((a, b) => b.points - a.points || b.commits - a.commits);
 }
 

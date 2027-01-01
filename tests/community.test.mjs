@@ -19,7 +19,7 @@ test("only merged pull requests and real issues from people count", () => {
   const people = rank(
     [{ ...user("ann"), contributions: 9 }, { ...user("bot", "Bot"), contributions: 99 }],
     [{ number: 1, title: "a", user: user("ann"), merged_at: "x", labels: [] }, { number: 2, title: "b", user: user("bob"), merged_at: null, labels: [] }, { number: 3, title: "c", user: null, merged_at: "x" }],
-    [{ number: 2, title: "b", user: user("bob"), pull_request: {}, labels: [] }, { number: 4, title: "d", user: user("bob"), labels: [] }],
+    [{ number: 2, title: "b", user: user("bob"), pull_request: {}, labels: [] }, { number: 4, title: "d", user: user("bob"), labels: [] }, { number: 5, title: "e", user: user("bob"), labels: [{ name: "outdated" }, { name: "enhancement" }] }],
   );
   assert.deepEqual(people.map((p) => [p.login, p.commits, p.points, p.work.length]), [["ann", 9, 5, 1], ["bob", 0, 2, 1]]);
 });
