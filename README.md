@@ -51,7 +51,7 @@ The AI option sends your key from your browser straight to the service it belong
 
 ## Contributor data
 
-The contributors and leaderboard pages show `data/community.json`, which `npm run update-data` writes. On Netlify they then ask a small function for newer numbers, which are shared by all visitors for an hour. It works without a token. To raise the GitHub limit, the site owner adds `GITHUB_TOKEN` under Project configuration, Environment variables: a fine-grained token with read-only access to public repositories. It never reaches a browser.
+The contributors and leaderboard pages show `data/community.json`, which `npm run update-data` writes. On Netlify they then ask a small function for newer numbers, which are shared by all visitors for about five minutes. GitHub allows too few requests for that without a token, so the site owner adds `GITHUB_TOKEN` under Project configuration, Environment variables: a fine-grained token with read-only access to public repositories. It never reaches a browser.
 
 ## Contributing
 

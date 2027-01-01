@@ -9,9 +9,11 @@ export default async () => {
   try {
     return Response.json(await loadStats(process.env.GITHUB_TOKEN), {
       headers: {
-        "cache-control": "public, max-age=300",
-        // Netlify keeps one copy for everybody, so GitHub is asked about once an hour however many people visit.
-        "netlify-cdn-cache-control": "public, durable, s-maxage=3600, stale-while-revalidate=86400",
+        "cache-control": "public, max-age=60",
+        // Netlify keeps one copy for everybody, so GitHub is asked about every five minutes however many people visit.
+        "netlify-cdn-cache-control": "public, durable, s-maxage=300, stale-while-revalidate=600",
+        // Without this, every made-up ?query would skip that copy and use up the GitHub limit.
+        "netlify-vary": "query=none",
       },
     });
   } catch (error) {
