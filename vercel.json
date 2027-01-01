@@ -1,6 +1,12 @@
 {
   "rewrites": [],
-  "redirects": [],
+  "redirects": [
+    {
+      "source": "/:page(about|blog|components|contact|contributors|documentation|editor|feedback|forgot-password|generator|leaderboard|loginpage|opaque_hover|playground|pomodoro|privacy|privacyPolicy|signup|sitemap|studio|support|template|templates)",
+      "destination": "/pages/:page",
+      "permanent": true
+    }
+  ],
   "headers": [],
   "cleanUrls": true,
   "trailingSlash": false,

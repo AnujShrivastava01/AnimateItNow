@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const E = require("../engine.js");
+const E = require("../js/engine.js");
 
 test("prompts find the right component", () => {
   const cases = {

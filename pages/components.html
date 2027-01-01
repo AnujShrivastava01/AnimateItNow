@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animated component library | AnimateItNow</title>
+    <meta name="description" content="Free animated buttons, loaders, cards, text, inputs, navigation and backgrounds. Try each one live, then copy the code." />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="../css/design-system.css" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/designs.css" />
+    <link rel="stylesheet" href="../css/stage.css" />
+    <link rel="stylesheet" href="../css/library.css" />
+    <script src="../js/site.js"></script>
+  </head>
+  <body>
+    <main id="main">
+      <section class="ds-hero">
+        <div class="container">
+          <h1>Component library</h1>
+          <p>Every tile is live, so try it here. Open one in the studio to change its colours, timing and text.</p>
+        </div>
+      </section>
+      <div class="lib__bar">
+        <div class="container">
+          <input type="search" id="search" placeholder="Search, for example “loader” or “3d”" aria-label="Search components" autocomplete="off" />
+          <div class="lib__cats" id="cats" role="group" aria-label="Category"></div>
+        </div>
+      </div>
+      <section class="container lib" aria-label="Components">
+        <p class="lib__count" id="count" role="status"></p>
+        <div class="lib__grid" id="grid"></div>
+      </section>
+    </main>
+    <script src="../registry/components.js"></script>
+    <script src="../js/engine.js"></script>
+    <script src="../js/stage.js"></script>
+    <script src="../js/library.js"></script>
+  </body>
+</html>

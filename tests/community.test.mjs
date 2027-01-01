@@ -42,7 +42,9 @@ test("the function uses the token but never returns it", async (t) => {
 });
 
 test("no page asks visitors for a GitHub token or calls GitHub with one", () => {
-  for (const file of readdirSync(new URL("../", import.meta.url)).filter((f) => /\.(html|js)$/.test(f))) {
+  const files = ["index.html", ...["pages", "js"].flatMap((dir) => readdirSync(new URL(`../${dir}/`, import.meta.url)).map((f) => `${dir}/${f}`))];
+  assert.ok(files.length > 40);
+  for (const file of files) {
     const text = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
     assert.doesNotMatch(text, /githubTokenInput|tokenSettingsBtn|setItem\(["']github_token|ghp_/, file);
   }

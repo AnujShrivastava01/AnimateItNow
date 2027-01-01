@@ -2,7 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const registry = require("../registry/components.js");
-const engine = require("../engine.js");
+const engine = require("../js/engine.js");
 
 const CATEGORIES = ["Buttons", "Loaders", "Cards", "Text", "Inputs", "Navigation", "Feedback", "Backgrounds"];
 

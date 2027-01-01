@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio: describe a component, get the code | AnimateItNow</title>
+    <meta name="description" content="Describe an animated component in plain words, adjust it on a keyframe timeline, and copy it as HTML, CSS or React." />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="../css/design-system.css" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/designs.css" />
+    <link rel="stylesheet" href="../css/stage.css" />
+    <link rel="stylesheet" href="../css/studio.css" />
+    <script src="../js/site.js"></script>
+  </head>
+  <body class="studio-page">
+    <main id="main" class="studio">
+      <h1 class="sr-only">Component studio</h1>
+
+      <section class="studio__side" aria-label="Describe and adjust">
+        <form id="promptForm" class="ask">
+          <label for="prompt">Describe a component</label>
+          <textarea id="prompt" rows="2" maxlength="2000" placeholder="A slow wave loader in cobalt and marigold"></textarea>
+
+          <fieldset class="ask__engine">
+            <legend class="sr-only">How to build it</legend>
+            <label><input type="radio" name="engine" value="local" checked /><span>Built in</span></label>
+            <label><input type="radio" name="engine" value="ai" /><span>AI, any idea</span></label>
+          </fieldset>
+          <p class="ask__hint" id="engineHint"></p>
+
+          <div id="aiOptions" class="ask__claude" hidden>
+            <label for="provider">AI service</label>
+            <select id="provider"></select>
+            <div class="ask__key"><label for="apiKey" id="keyLabel">Your API key</label> <a id="keyLink" target="_blank" rel="noopener">Get a key</a></div>
+            <input id="apiKey" type="password" autocomplete="off" spellcheck="false" />
+            <label for="model">Model</label>
+            <select id="model"></select>
+            <label class="ask__check"><input type="checkbox" id="refine" /> Change the current component instead of starting over</label>
+          </div>
+
+          <button class="btn" type="submit" id="buildBtn">Build it</button>
+          <p id="status" class="ask__status" role="status"></p>
+          <div id="also" class="ask__also"></div>
+        </form>
+
+        <form id="controls" class="tune" aria-label="Adjust the component">
+          <div class="tune__colors">
+            <label>Main colour <input type="color" name="c" /></label>
+            <label>Second colour <input type="color" name="c2" /></label>
+          </div>
+          <label class="tune__text">Text <input type="text" name="label" maxlength="80" /></label>
+          <label>Duration <output></output><input type="range" name="speed" step="0.01" /></label>
+          <label>Corners <output></output><input type="range" name="radius" min="0" max="60" step="1" /></label>
+          <label>Size <output></output><input type="range" name="scale" min="0.5" max="2" step="0.05" /></label>
+          <label class="tune__dark"><input type="checkbox" name="dark" /> Dark background</label>
+          <button type="button" class="tune__reset" id="resetBtn">Reset to defaults</button>
+        </form>
+      </section>
+
+      <section class="studio__main" aria-label="Preview and code">
+        <div class="stagebox">
+          <h2 id="stageName" class="stagebox__name"></h2>
+          <div id="stage" class="stagebox__view"></div>
+          <div id="timeline"></div>
+        </div>
+
+        <div class="code">
+          <div class="code__bar">
+            <div class="code__tabs" role="tablist" aria-label="Code format"></div>
+            <button type="button" class="code__btn code__btn--main" id="copyBtn"><i class="fas fa-copy" aria-hidden="true"></i> <span>Copy</span></button>
+          </div>
+          <pre tabindex="0" id="code" role="tabpanel" aria-label="Code"></pre>
+          <div class="code__more">
+            <button type="button" class="code__btn" id="agentBtn"><i class="fas fa-robot" aria-hidden="true"></i> <span>Copy as a prompt for your coding agent</span></button>
+            <button type="button" class="code__btn" id="downloadBtn"><i class="fas fa-download" aria-hidden="true"></i> <span>Download HTML file</span></button>
+            <button type="button" class="code__btn" id="editorBtn"><i class="fas fa-pen" aria-hidden="true"></i> <span>Open in editor</span></button>
+            <button type="button" class="code__btn" id="linkBtn"><i class="fas fa-link" aria-hidden="true"></i> <span>Copy link</span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../registry/components.js"></script>
+    <script src="../js/engine.js"></script>
+    <script src="../js/stage.js"></script>
+    <script src="../js/studio.js"></script>
+  </body>
+</html>

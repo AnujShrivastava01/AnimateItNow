@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Template preview | AnimateItNow</title>
+    <meta name="description" content="Preview an AnimateItNow template live and copy its code." />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="../css/design-system.css" />
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/designs.css" />
+    <link rel="stylesheet" href="../css/templates.css" />
+    <script src="../js/site.js"></script>
+  </head>
+  <body>
+    <main>
+      <section class="ds-hero viewer-hero">
+        <div class="container">
+          <h1 id="title">Template preview</h1>
+          <p id="description"></p>
+          <div class="viewer__actions">
+            <button class="btn" type="button" id="copyBtn">Copy the code</button>
+            <a class="btn btn-secondary" id="openLink" href="templates.html">Open on its own</a>
+            <a class="btn btn-secondary" href="templates.html">All templates</a>
+          </div>
+          <p class="viewer__status" id="status" role="status"></p>
+        </div>
+      </section>
+      <section class="viewer">
+        <div class="container"><iframe class="viewer__frame" id="frame" title="Template preview"></iframe></div>
+      </section>
+    </main>
+    <script src="../js/templates-data.js"></script>
+    <script src="../js/template.js"></script>
+  </body>
+</html>

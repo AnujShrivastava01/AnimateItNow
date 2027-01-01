@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in — AnimateItNow</title>
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="../css/design-system.css" />
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/designs.css" />
+    <link rel="stylesheet" href="../css/auth.css" />
+    <script src="../js/site.js"></script>
+  </head>
+  <body data-no-nav data-no-footer>
+    <div class="auth">
+      <aside class="auth__brand" aria-hidden="true">
+        <a class="auth__logo" href="../index.html"><img src="../images/logo.png" alt="" width="40" height="40" /> AnimateItNow</a>
+        <div class="auth__pitch">
+          <h2>Bring your interfaces to life.</h2>
+          <p>Join a community of developers sharing beautiful, production-ready CSS animations.</p>
+          <ul>
+            <li><i class="fas fa-circle-check"></i> 54 animated components</li>
+            <li><i class="fas fa-circle-check"></i> Live code editor and generator</li>
+            <li><i class="fas fa-circle-check"></i> Open source and community driven</li>
+          </ul>
+        </div>
+        <div class="auth__chips"><span class="chip chip--spin"></span><span class="chip chip--pulse"></span><span class="chip chip--bars"><i></i><i></i><i></i></span></div>
+      </aside>
+
+      <main class="auth__panel">
+        <div class="auth__top">
+          <a class="auth__back" href="../index.html"><i class="fas fa-arrow-left"></i> Back to home</a>
+        </div>
+        <div class="auth__card">
+          <h1>Welcome back</h1>
+          <p class="auth__sub">Log in to continue your creative journey.</p>
+          <p class="auth__demo">This is a demo screen. AnimateItNow has no accounts, and nothing you type is sent.</p>
+          <form id="loginForm" class="auth__form" data-auth="login" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <div class="field__control"><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required /></div>
+            <p class="field__error" id="emailError" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="field__control"><input type="password" id="password" name="password" placeholder="Your password" autocomplete="current-password" required /><button type="button" class="pw-toggle" aria-label="Show password" data-toggle="password"><i class="far fa-eye"></i></button></div>
+            <p class="field__error" id="passwordError" role="alert"></p>
+          </div>
+            <div class="auth__row"><span></span><a href="forgot-password.html">Forgot password?</a></div>
+            <button type="submit" class="btn btn-lg auth__submit"><span class="btn__label">Log in</span><span class="btn__spin" hidden><i class="fas fa-circle-notch fa-spin"></i></span></button>
+            <p class="auth__status" id="authStatus" role="status" aria-live="polite"></p>
+          </form>
+          <p class="auth__switch">Don't have an account? <a href="signup.html">Sign up</a></p>
+        </div>
+      </main>
+    </div>
+    <script src="../js/auth.js"></script>
+  </body>
+</html>

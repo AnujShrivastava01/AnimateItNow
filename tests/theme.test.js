@@ -3,9 +3,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { contrast, search, registry } = require("../engine.js");
+const { contrast, search, registry } = require("../js/engine.js");
 
-const css = fs.readFileSync(path.join(__dirname, "..", "tokens.css"), "utf8");
+const css = fs.readFileSync(path.join(__dirname, "..", "css", "tokens.css"), "utf8");
 const PAIRS = [
   ...["--bg", "--bg-secondary", "--surface", "--surface-raised"].flatMap((bg) => [["--text", bg], ["--text-light", bg], ["--text-muted", bg], ["--primary", bg]]),
   ["--text", "--bg-tertiary"],

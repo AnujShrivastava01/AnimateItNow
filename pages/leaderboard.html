@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSSoC 2025 Leaderboard | AnimateItNow</title>
+  <meta name="description" content="Everyone who built AnimateItNow during GirlScript Summer of Code 2025, ranked by merged work." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="../css/design-system.css" />
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/designs.css" />
+  <link rel="stylesheet" href="../css/community.css" />
+  <script src="../js/site.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+
+    <!-- Leaderboard Main Content -->
+    <main class="leaderboard-main">
+      <section class="ds-hero">
+        <div class="container">
+          <h1>GSSoC 2025 Leaderboard</h1>
+          <p>The people who built AnimateItNow in GirlScript Summer of Code 2025 and since. Points for every merged pull request and closed issue. Labels set how much each one is worth.</p>
+        </div>
+      </section>
+
+        <section class="container">
+            <!-- Stats Section -->
+            <div class="leaderboard-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalContributors">–</div>
+                    <div class="stat-label">Contributors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalPRs">–</div>
+                    <div class="stat-label">Contributions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalPoints">–</div>
+                    <div class="stat-label">Points</div>
+                </div>
+            </div>
+
+
+            <!-- Search and Filter Section -->
+            <div class="search-filter-section">
+                <div class="search-container">
+                    <input type="text" id="searchUser" class="search-input" placeholder="Find a GitHub username" aria-label="Find a GitHub username" />
+                </div>
+
+                <div class="filter-container">
+                    <div class="filter-group">
+                        <label class="filter-label" for="sortFilter">Sort by</label>
+                        <select id="sortFilter" class="filter-select">
+                            <option value="points">Most points</option>
+                            <option value="name">Name</option>
+                            <option value="prs">Most pull requests</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="table-section">
+                <div class="table-container">
+                    <table id="pointsTable" class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 10%;">Rank</th>
+                                <th style="width: 25%;">Contributor</th>
+                                <th style="width: 45%;">Contributions</th>
+                                <th style="width: 20%;">Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4" class="loading-state">
+                                    <div class="loader"></div>
+                                    <p class="loading-text">Fetching data from GitHub...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="pagination" class="pagination-container"></div>
+            </div>
+
+
+
+            <!-- Download Section -->
+            <div class="download-section">
+                <button class="download-button" id="downloadCsv" type="button">
+                    <i class="fas fa-download"></i> Download as CSV
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/community.js"></script>
+  </body>
+</html>

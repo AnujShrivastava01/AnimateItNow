@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback - AnimateItNow</title>
+  <link rel="icon" href="../favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/design-system.css">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/designs.css" />
+  <link rel="stylesheet" href="../css/feedback.css">
+    <script src="../js/site.js"></script>
+</head>
+<body>
+  <main>
+    <section class="ds-hero">
+      <div class="container">
+        <h1>Help us improve</h1>
+        <p>Your thoughts help us grow AnimateItNow. It only takes a minute.</p>
+      </div>
+    </section>
+
+    <section class="feedback">
+      <div class="container">
+        <div class="feedback-container reveal">
+          <form class="feedback-form" id="feedbackForm" novalidate>
+
+            <div class="form-group">
+              <label id="ratingLabel">How was your experience?</label>
+              <div id="starRating" role="group" aria-labelledby="ratingLabel">
+                <span data-rating="1" title="Terrible">★</span>
+                <span data-rating="2" title="Not Good">★</span>
+                <span data-rating="3" title="Average">★</span>
+                <span data-rating="4" title="Good">★</span>
+                <span data-rating="5" title="Amazing">★</span>
+              </div>
+              <div id="starDescription">Select a rating</div>
+              <div class="error-message" id="ratingError">Please select a rating</div>
+            </div>
+
+            <div class="form-group">
+              <label for="feedback">Your feedback</label>
+              <textarea id="feedback" rows="6" placeholder="Tell us what you liked and what we could do better…" required></textarea>
+              <div class="error-message" id="feedbackError">Feedback must be at least 10 characters</div>
+            </div>
+
+            <p>This opens a public GitHub issue with your feedback filled in, so you can check it before you post.</p>
+            <button type="submit" class="btn btn-lg">Continue on GitHub</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // === STAR RATING LOGIC ===
+    const stars = document.querySelectorAll('#starRating span');
+    const starDesc = document.getElementById('starDescription');
+    let selectedRating = 0;
+    const descriptions = {1:'Terrible',2:'Not Good',3:'Average',4:'Good',5:'Amazing'};
+
+    function resetHover() {
+      stars.forEach(star => star.classList.remove('hover'));
+    }
+
+    function highlightHover(rating) {
+      stars.forEach((star,index) => index < rating ? star.classList.add('hover') : star.classList.remove('hover'));
+    }
+
+    function updateStars() {
+      stars.forEach((star,index) => index < selectedRating ? star.classList.add('active') : star.classList.remove('active'));
+    }
+
+    stars.forEach((star,index)=>{
+      star.addEventListener('mouseenter',()=>{ highlightHover(index+1); starDesc.innerText = descriptions[index+1]; });
+      star.addEventListener('mouseleave',()=>{ resetHover(); starDesc.innerText = selectedRating ? descriptions[selectedRating] : 'Select a rating'; });
+      star.addEventListener('click',()=>{ selectedRating=index+1; updateStars(); starDesc.innerText=descriptions[selectedRating]; document.getElementById('ratingError').style.display='none'; });
+    });
+
+    // === FORM VALIDATION & POPUP ===
+    const feedbackForm=document.getElementById('feedbackForm');
+
+    function validateField(id,minLength=1){
+      const field=document.getElementById(id);
+      const error=document.getElementById(id+'Error');
+      let valid=true;
+      if(id==='email'){ valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim()); }
+      else if(id==='feedback'){ valid=field.value.trim().length>=minLength; }
+      else{ valid=field.value.trim()!==''; }
+      if(!valid){ field.classList.add('error'); error.style.display='block'; }
+      else{ field.classList.remove('error'); error.style.display='none'; }
+      return valid;
+    }
+
+    function validateRating(){ if(selectedRating===0){ document.getElementById('ratingError').style.display='block'; return false; } return true; }
+
+    document.getElementById('feedback').addEventListener('input',()=>validateField('feedback',10));
+
+    feedbackForm.addEventListener('submit',e=>{
+      e.preventDefault();
+      const validFeedback=validateField('feedback',10);
+      const validRating=validateRating();
+      if(validFeedback && validRating) AnimateItNow.openIssue('Feedback: '+descriptions[selectedRating], 'Rating: '+selectedRating+' of 5\n\n'+document.getElementById('feedback').value);
+      else{
+        const firstError=document.querySelector('.error-message[style*="block"]');
+        if(firstError) firstError.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    });
+
+  </script>
+</body>
+</html>

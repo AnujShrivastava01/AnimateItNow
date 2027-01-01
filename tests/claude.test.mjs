@@ -1,7 +1,7 @@
 // The Claude path with a fake network. No key and no request leaves the machine.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generate, MODELS } from "../claude.js";
+import { generate, MODELS } from "../js/claude.js";
 
 const good = { name: "Glow", html: '<div class="g">Hi</div>', css: ".g{}", js: "" };
 

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Generator — AnimateItNow</title>
+    <meta name="description" content="Create custom CSS effects with a real-time preview and copy the generated code." />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="../css/design-system.css" />
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/designs.css" />
+    <link rel="stylesheet" href="../css/generator.css" />
+    <script src="../js/site.js"></script>
+  </head>
+  <body>
+    <main class="generator-main">
+      <section class="ds-hero">
+        <div class="container">
+          <h1>CSS snippet generator</h1>
+          <p>Create custom CSS effects with a real-time preview. Adjust the controls and copy the generated code.</p>
+        </div>
+      </section>
+      <div class="container">
+        <div class="generator-container">
+        <div class="control-panel">
+          <h2><i class="fas fa-sliders"></i> Controls</h2>
+
+          <div class="control-group" data-generator="box-shadow">
+            <h3>Box Shadow</h3>
+            <div class="input-row">
+              <label for="offsetX">Offset X</label>
+              <input type="range" id="offsetX" min="-50" max="50" value="5" />
+              <span id="offsetX-value">5px</span>
+            </div>
+            <div class="input-row">
+              <label for="offsetY">Offset Y</label>
+              <input type="range" id="offsetY" min="-50" max="50" value="5" />
+              <span id="offsetY-value">5px</span>
+            </div>
+            <div class="input-row">
+              <label for="blurRadius">Blur</label>
+              <input
+                type="range"
+                id="blurRadius"
+                min="0"
+                max="50"
+                value="10"
+              />
+              <span id="blurRadius-value">10px</span>
+            </div>
+            <div class="input-row">
+              <label for="spreadRadius">Spread</label>
+              <input
+                type="range"
+                id="spreadRadius"
+                min="-20"
+                max="20"
+                value="0"
+              />
+              <span id="spreadRadius-value">0px</span>
+            </div>
+            <div class="input-row">
+              <label for="shadowColor">Color</label>
+              <input type="color" id="shadowColor" value="#000000" />
+            </div>
+            <div class="input-row">
+              <label for="shadowInset">Inset</label>
+              <input type="checkbox" id="shadowInset" />
+            </div>
+          </div>
+
+          <div class="control-group" data-generator="gradient">
+            <h3>Linear Gradient</h3>
+            <div class="input-row">
+              <label for="gradientColor1">Color 1</label>
+              <input type="color" id="gradientColor1" value="#ff6b6b" />
+            </div>
+            <div class="input-row">
+              <label for="gradientColor2">Color 2</label>
+              <input type="color" id="gradientColor2" value="#56b4d3" />
+            </div>
+            <div class="input-row">
+              <label for="gradientDirection">Direction</label>
+              <select id="gradientDirection">
+                <option value="to right">to right</option>
+                <option value="to bottom right" selected>
+                  to bottom right
+                </option>
+                <option value="to bottom">to bottom</option>
+                <option value="to left">to left</option>
+                <option value="45deg">45deg</option>
+                <option value="135deg">135deg</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-group" data-generator="border-radius">
+            <h3>Border Radius</h3>
+            <div class="input-row">
+              <label for="topLeft">Top Left</label>
+              <input type="range" id="topLeft" min="0" max="100" value="10" />
+              <span id="topLeft-value">10px</span>
+            </div>
+            <div class="input-row">
+              <label for="topRight">Top Right</label>
+              <input
+                type="range"
+                id="topRight"
+                min="0"
+                max="100"
+                value="10"
+              />
+              <span id="topRight-value">10px</span>
+            </div>
+            <div class="input-row">
+              <label for="bottomRight">Bottom Right</label>
+              <input
+                type="range"
+                id="bottomRight"
+                min="0"
+                max="100"
+                value="10"
+              />
+              <span id="bottomRight-value">10px</span>
+            </div>
+            <div class="input-row">
+              <label for="bottomLeft">Bottom Left</label>
+              <input
+                type="range"
+                id="bottomLeft"
+                min="0"
+                max="100"
+                value="10"
+              />
+              <span id="bottomLeft-value">10px</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="output-panel">
+          <div class="preview-container">
+            <h3><i class="fas fa-eye"></i> Live preview</h3>
+            <div id="preview-box">Preview Element</div>
+          </div>
+          <div class="code-container">
+            <h3><i class="fas fa-code"></i> Generated CSS</h3>
+            <pre><code id="generated-css">/* Your CSS will appear here */</code></pre>
+            <button id="copy-btn"><i class="fas fa-copy"></i> Copy to clipboard</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </main>
+    <script src="../js/generator.js"></script>
+  </body>
+</html>

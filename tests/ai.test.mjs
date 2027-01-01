@@ -1,8 +1,8 @@
 // The free AI services with a fake network. No key and no request leaves the machine.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generate, PROVIDERS } from "../ai.js";
-import { MODELS } from "../claude.js";
+import { generate, PROVIDERS } from "../js/ai.js";
+import { MODELS } from "../js/claude.js";
 
 const free = PROVIDERS.filter((p) => p.free);
 const answer = 'Name: Glow dot\n```html\n<div class="g">Hi</div>\n```\n```css\n.g { color: red; }\n```\n```js\n```\n';

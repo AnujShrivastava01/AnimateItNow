@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
-const pages = fs.readdirSync(root).filter((f) => f.endsWith(".html"));
+const pages = ["index.html", ...fs.readdirSync(path.join(root, "pages")).map((f) => "pages/" + f)];
 const listings = new Map();
 
 function exists(file) {
@@ -20,7 +20,7 @@ for (const page of pages) {
     for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
       if (!url || /^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url)) continue;
       assert.ok(!url.startsWith("/"), `${url} breaks under a GitHub Pages sub-path; make it relative`);
-      if (!exists(path.join(root, decodeURIComponent(url.split(/[?#]/)[0])))) missing.push(url);
+      if (!exists(path.join(root, path.dirname(page), decodeURIComponent(url.split(/[?#]/)[0])))) missing.push(url);
     }
     assert.deepEqual(missing, []);
   });

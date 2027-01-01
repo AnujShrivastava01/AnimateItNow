@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contributors — AnimateItNow</title>
+  <meta name="description" content="Meet the people who make AnimateItNow possible." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/design-system.css" />
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/designs.css" />
+  <link rel="stylesheet" href="../css/community.css" />
+  <script src="../js/site.js"></script>
+</head>
+
+  <body>
+    <!-- Navigation -->
+
+
+    <!-- Contributors Main Content -->
+    <main class="contributors-main">
+      <section class="ds-hero">
+        <div class="container">
+          <h1>Meet our contributors</h1>
+          <p>Everyone who has written code for AnimateItNow, with what they have merged.</p>
+        </div>
+      </section>
+
+      <section class="container">
+        <!-- Stats Section -->
+        <div class="contributors-stats">
+          <div class="stat-card">
+            <div class="stat-value" id="totalContributors">0</div>
+            <div class="stat-label">Contributors</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="totalCommits">0</div>
+            <div class="stat-label">Commits</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="totalPRs">0</div>
+            <div class="stat-label">Merged pull requests</div>
+          </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+          <div class="search-container">
+            <input
+              type="search"
+              id="searchContributors"
+              class="search-input"
+              placeholder="Find a GitHub username" aria-label="Find a GitHub username"
+            />
+          </div>
+        </div>
+
+        <!-- Contributors Grid -->
+        <div id="contributors-grid" class="contributors-grid">
+          <div class="loading-state">
+            <div class="loader"></div>
+            <p class="loading-text">Loading contributors...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../js/community.js"></script>
+  </body>
+</html>

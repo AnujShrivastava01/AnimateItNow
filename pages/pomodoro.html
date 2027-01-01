@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer — AnimateItNow</title>
+    <meta name="description" content="A simple Pomodoro timer to help you stay focused while you build." />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="../css/design-system.css" />
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/designs.css" />
+    <link rel="stylesheet" href="../css/pomodoro.css" />
+    <script src="../js/site.js"></script>
+  </head>
+  <body>
+    <main class="main-container">
+      <div class="timer-container">
+        <h1>Pomodoro timer</h1>
+        <p class="timer-sub">Work in focused sprints, rest in between.</p>
+
+        <div class="modes" role="group" aria-label="Timer mode">
+          <button id="pomodoro-btn" class="active" type="button">Pomodoro</button>
+          <button id="short-break-btn" type="button">Short break</button>
+          <button id="long-break-btn" type="button">Long break</button>
+        </div>
+
+        <div class="timer">
+          <div class="dial"><div class="time-display">25:00</div></div>
+          <div class="controls">
+            <button id="start-btn" type="button"><i class="fas fa-play"></i> Start</button>
+            <button id="pause-btn" type="button"><i class="fas fa-pause"></i> Pause</button>
+            <button id="reset-btn" type="button"><i class="fas fa-rotate-left"></i> Reset</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="../js/pomodoro.js"></script>
+  </body>
+</html>
