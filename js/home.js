@@ -2,7 +2,7 @@
  * The homepage (index.html). The first half is driven by data attributes:
  *
  *   <div data-live="toggle" data-scale="1.4" data-label="…">   a live component, running only while it is on screen
- *   <b data-stat="count|rest|people|merged|stars">             a real number from the registry or data/project.js
+ *   <b data-stat="count|rest|people|merged|stars">             a real number from the registry or data/project.js, then /api/community
  *   <ul data-faces="9">                                        contributor pictures, all of them without a number
  *   <form data-prompt>                                         a prompt box that draws its result with show()
  */
@@ -87,20 +87,37 @@
     if (d.c) { params.c = d.c; params.c2 = d.c2; }
     live(view, E.get(d.live), params);
   });
-  all("[data-stat]").forEach(function (el) {
-    el.textContent = { count: E.registry.length, rest: E.registry.length - 2, people: P.contributors || P.people.length, merged: P.merged, stars: P.stars }[el.dataset.stat];
-  });
-  all("[data-faces]").forEach(function (list) {
-    P.people.slice(0, +list.dataset.faces || undefined).forEach(function (person) {
-      var li = make("li"), a = make("a");
-      a.href = "https://github.com/" + person[0];
-      var img = new Image(44, 44);
-      a.title = img.alt = person[0];
-      img.loading = "lazy";
-      img.src = "https://avatars.githubusercontent.com/u/" + person[1] + "?s=88&v=4";
-      a.append(img);
-      li.append(a); list.append(li);
+  function numbers() {
+    all("[data-stat]").forEach(function (el) {
+      el.textContent = { count: E.registry.length, rest: E.registry.length - 2, people: P.contributors || P.people.length, merged: P.merged, stars: P.stars }[el.dataset.stat];
     });
+  }
+  function faces() {
+    all("[data-faces]").forEach(function (list) {
+      list.replaceChildren.apply(list, P.people.slice(0, +list.dataset.faces || undefined).map(function (person) {
+        var li = make("li"), a = make("a");
+        a.href = "https://github.com/" + encodeURIComponent(person[0]);
+        var img = new Image(44, 44);
+        a.title = img.alt = person[0];
+        img.loading = "lazy";
+        img.src = "https://avatars.githubusercontent.com/u/" + Number(person[1]) + "?s=88&v=4";
+        a.append(img);
+        li.append(a);
+        return li;
+      }));
+    });
+  }
+  numbers();
+  faces();
+  // The saved numbers show at once. The server's replace them, and the pictures change only if somebody is new.
+  addEventListener("load", function () {
+    fetch("api/community").then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); }).then(function (data) {
+      var had = P.people.length;
+      var people = data.people.filter(function (p) { return p.commits; }).sort(function (a, b) { return b.commits - a.commits; });
+      P = { contributors: data.contributors, merged: data.merged, stars: data.stars, people: people.map(function (p) { return [p.login, p.id]; }) };
+      numbers();
+      if (people.length !== had) faces();
+    }).catch(function () {});
   });
 
   /** Colour buttons. `pairs` holds [name, colour, second colour]; no colour means the site's own. */
