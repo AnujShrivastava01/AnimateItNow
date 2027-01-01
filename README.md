@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="images/logo.png" alt="" width="76" height="76">
+<img src="images/logo-readme.png" alt="" width="120">
 
 # AnimateItNow
 

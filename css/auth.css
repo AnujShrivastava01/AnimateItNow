@@ -10,7 +10,7 @@ html body { min-height: 100vh; }
 
 .auth__logo { display: inline-flex; align-items: center; gap: 12px; font: var(--display-weight) 1.3rem var(--font-display); letter-spacing: -0.03em; color: var(--on-primary); }
 .auth__logo:hover { color: var(--on-primary); }
-.auth__logo img { border-radius: var(--radius); }
+.auth__logo img { object-fit: cover; border-radius: var(--radius); }
 .auth__pitch h2 { margin: 0 0 14px; color: var(--on-primary); font-size: clamp(1.9rem, 3.4vw, 3.2rem); line-height: 1.1; }
 .auth__pitch p { margin: 0 0 28px; max-width: 42ch; color: var(--on-primary); font-size: 1.05rem; }
 .auth__pitch ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
