@@ -2,7 +2,7 @@
 .contributors-main, .leaderboard-main { margin: 0; padding: 0; }
 .contributors-main > section.container, .leaderboard-main > section.container { padding-bottom: 104px; max-width: 1200px; }
 
-.contributors-stats, .leaderboard-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 760px; margin: 8px auto 32px; }
+.contributors-stats, .leaderboard-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 8px auto 32px; }
 .stat-card { padding: 28px 20px; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: var(--transition); }
 .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .stat-value { font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-width); font-size: 2.3rem; line-height: 1.1; color: var(--primary); }
@@ -28,7 +28,7 @@
 @keyframes dsSpin { to { transform: rotate(360deg); } }
 
 /* Leaderboard filters + table */
-.search-filter-section { max-width: 900px; margin: 0 auto 32px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: 20px; }
+.search-filter-section { margin: 0 auto 32px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: 20px; }
 .search-filter-section .search-container { width: 100%; max-width: none; margin: 0; }
 @media (max-width: 600px) { .search-filter-section { grid-template-columns: minmax(0, 1fr); } }
 .filter-container { display: grid; gap: 16px; }
@@ -65,6 +65,6 @@
 .download-button:hover { transform: translateY(-2px); }
 
 @media (max-width: 720px) {
-  .contributors-stats, .leaderboard-stats { grid-template-columns: 1fr; max-width: 360px; }
+  .contributors-stats, .leaderboard-stats { grid-template-columns: 1fr; }
   .search-container { flex-direction: column; }
   }

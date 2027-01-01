@@ -9,6 +9,8 @@
   function pulls(p) { return p.work.filter(function (w) { return w[3]; }).length; }
   function count(n, one, many) { return n.toLocaleString() + " " + (n === 1 ? one : many); }
   function sum(list, fn) { return list.reduce(function (t, p) { return t + fn(p); }, 0); }
+  // Both pages list the people GitHub counts as contributors: those with commits in the project.
+  function committers(data) { return data.people.filter(function (p) { return p.commits; }); }
   function put(id, n) { $(id).textContent = n.toLocaleString(); }
 
   // Older versions of these pages kept a visitor's GitHub key here. Remove it.
@@ -28,8 +30,8 @@
     search.addEventListener("input", draw);
     search.addEventListener("keydown", function (e) { if (e.key === "Escape") { search.value = ""; draw(); } });
     return function (data) {
-      all = data.people.filter(function (p) { return p.commits; }).sort(function (a, b) { return b.commits - a.commits; });
-      put("totalContributors", all.length);
+      all = committers(data).sort(function (a, b) { return b.commits - a.commits; });
+      put("totalContributors", data.contributors || all.length);
       put("totalCommits", sum(all, function (p) { return p.commits; }));
       put("totalPRs", data.merged);
       draw();
@@ -56,9 +58,9 @@
       page = Math.min(page, pages);
       body.innerHTML = found.length ? found.slice((page - 1) * PER_PAGE, page * PER_PAGE).map(function (p) {
         return '<tr><td class="rank-cell">' + p.rank + '</td><td><div class="contributor-cell"><img class="contributor-avatar" src="' + avatar(p, 80) + '" alt="" width="40" height="40"><span class="contributor-name">' + esc(p.login) + "</span></div></td>" +
-          '<td><details><summary class="pr-summary">' + count(p.work.length, "contribution", "contributions") + '</summary><ul class="pr-list">' + p.work.map(function (w) {
+          '<td>' + (p.work.length ? '<details><summary class="pr-summary">' + count(p.work.length, "contribution", "contributions") + '</summary><ul class="pr-list">' + p.work.map(function (w) {
             return '<li><a href="' + REPO + (w[3] ? "pull/" : "issues/") + Number(w[0]) + '" target="_blank" rel="noopener">' + esc(w[1]) + "</a>, " + count(w[2], "point", "points") + "</li>";
-          }).join("") + '</ul></details></td><td class="points-cell">' + p.points.toLocaleString() + "</td></tr>";
+          }).join("") + "</ul></details>" : count(p.commits, "commit", "commits")) + '</td><td class="points-cell">' + p.points.toLocaleString() + "</td></tr>";
       }).join("") : '<tr><td colspan="4" class="loading-state">Nobody here goes by that name. Check the spelling of the GitHub username.</td></tr>';
       var info = document.createElement("span");
       info.className = "pagination-info"; info.textContent = "Page " + page + " of " + pages;
@@ -78,9 +80,9 @@
       setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
     });
     return function (data) {
-      all = data.people.filter(function (p) { return p.points; }).sort(ORDER.points);
+      all = committers(data).sort(ORDER.points);
       all.forEach(function (p, i) { p.rank = i + 1; });
-      put("totalContributors", all.length);
+      put("totalContributors", data.contributors || all.length);
       put("totalPRs", sum(all, function (p) { return p.work.length; }));
       put("totalPoints", sum(all, function (p) { return p.points; }));
       draw();

@@ -88,7 +88,7 @@
     live(view, E.get(d.live), params);
   });
   all("[data-stat]").forEach(function (el) {
-    el.textContent = { count: E.registry.length, rest: E.registry.length - 2, people: P.people.length, merged: P.merged, stars: P.stars }[el.dataset.stat];
+    el.textContent = { count: E.registry.length, rest: E.registry.length - 2, people: P.contributors || P.people.length, merged: P.merged, stars: P.stars }[el.dataset.stat];
   });
   all("[data-faces]").forEach(function (list) {
     P.people.slice(0, +list.dataset.faces || undefined).forEach(function (person) {

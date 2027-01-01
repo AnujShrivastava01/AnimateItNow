@@ -42,11 +42,13 @@ test("the function uses the token but never returns it", async (t) => {
   const real = globalThis.fetch, sent = [];
   process.env.GITHUB_TOKEN = SECRET;
   t.after(() => { globalThis.fetch = real; delete process.env.GITHUB_TOKEN; });
-  globalThis.fetch = async (url, options) => { sent.push([new URL(url).host, options.headers.authorization]); return Response.json(/AnimateItNow$/.test(url) ? { stargazers_count: 1, forks_count: 2 } : []); };
+  globalThis.fetch = async (url, options) => { sent.push([new URL(url).host, options.headers.authorization]); if (url.startsWith("https://github.com/")) return new Response('<span title="181" class="Counter ml-1">181</span>'); return Response.json(/AnimateItNow$/.test(url) ? { stargazers_count: 1, forks_count: 2 } : []); };
   const good = await handler();
   assert.equal(good.status, 200);
-  assert.ok(sent.length >= 4 && sent.every(([host, auth]) => host === "api.github.com" && auth === `Bearer ${SECRET}`));
-  assert.ok(!(await good.text()).includes(SECRET));
+  assert.ok(sent.length >= 4 && sent.every(([host, auth]) => host === "api.github.com" ? auth === `Bearer ${SECRET}` : host === "github.com" && !auth));
+  const body = await good.text();
+  assert.ok(!body.includes(SECRET));
+  assert.equal(JSON.parse(body).contributors, 181);
 
   t.mock.method(console, "error", () => {});
   globalThis.fetch = async () => new Response("no", { status: 403 });

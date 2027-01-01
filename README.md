@@ -11,7 +11,6 @@ Write a sentence, adjust the result, and take it as HTML, CSS or React.
 
 [![Test](https://github.com/AnujShrivastava01/AnimateItNow/actions/workflows/test.yml/badge.svg)](https://github.com/AnujShrivastava01/AnimateItNow/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-4f46e5)](LICENSE)
-[![Contributors](https://img.shields.io/github/contributors/AnujShrivastava01/AnimateItNow?color=4f46e5)](https://github.com/AnujShrivastava01/AnimateItNow/graphs/contributors)
 [![Stars](https://img.shields.io/github/stars/AnujShrivastava01/AnimateItNow?color=4f46e5)](https://github.com/AnujShrivastava01/AnimateItNow/stargazers)
 [![GSSoC 2025](https://img.shields.io/badge/GSSoC-2025-f97316)](#girlscript-summer-of-code-2025)
 

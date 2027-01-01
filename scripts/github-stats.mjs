@@ -34,6 +34,22 @@ export function rank(contributors, pulls, issues) {
   return [...people.values()].sort((a, b) => b.points - a.points || b.commits - a.commits);
 }
 
+/**
+ * The contributor count GitHub shows beside the repository. Its API can differ from it by one or two.
+ * This reads a public web page, so it is sent without the token, and null means "count the list instead".
+ */
+async function shownCount() {
+  try {
+    const response = await fetch(`https://github.com/${REPO}/contributors_list?current_repository=AnimateItNow&deferred=true`, {
+      headers: { accept: "text/html", "user-agent": "AnimateItNow", "x-requested-with": "XMLHttpRequest" },
+      signal: AbortSignal.timeout(4000),
+    });
+    return (response.ok && Number(/class="Counter[^>]*>\s*(\d+)\s*</.exec(await response.text())?.[1])) || null;
+  } catch {
+    return null;
+  }
+}
+
 export async function loadStats(token) {
   const headers = { accept: "application/vnd.github+json", "user-agent": "AnimateItNow", ...(token && { authorization: `Bearer ${token}` }) };
   const get = async (path) => {
@@ -51,9 +67,10 @@ export async function loadStats(token) {
     }
     return rows;
   };
-  const [repo, contributors, pulls, issues] = await Promise.all([get(""), all("/contributors"), all("/pulls?state=closed"), all("/issues?state=closed")]);
+  const [shown, repo, contributors, pulls, issues] = await Promise.all([shownCount(), get(""), all("/contributors"), all("/pulls?state=closed"), all("/issues?state=closed")]);
   return {
     updated: new Date().toISOString(),
+    contributors: shown ?? contributors.filter((c) => c.type === "User").length,
     stars: repo.stargazers_count,
     forks: repo.forks_count,
     merged: pulls.filter((p) => p.merged_at).length,
