@@ -5,7 +5,7 @@
   "description": "Animated web components you can describe, adjust and copy.",
   "license": "MIT",
   "repository": "github:AnujShrivastava01/AnimateItNow",
-  "homepage": "https://animate-it-now.netlify.app/",
+  "homepage": "https://animateitnow.itsanuj.tech/",
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test \"tests/*.test.*\"",

@@ -14,13 +14,13 @@ Write a sentence, adjust the result, and take it as HTML, CSS or React.
 [![Stars](https://img.shields.io/github/stars/AnujShrivastava01/AnimateItNow?color=4f46e5)](https://github.com/AnujShrivastava01/AnimateItNow/stargazers)
 [![GSSoC 2025](https://img.shields.io/badge/GSSoC-2025-f97316)](#girlscript-summer-of-code-2025)
 
-[**Open the site**](https://animate-it-now.netlify.app/) &nbsp;|&nbsp;
-[Studio](https://animate-it-now.netlify.app/pages/studio.html) &nbsp;|&nbsp;
-[Components](https://animate-it-now.netlify.app/pages/components.html) &nbsp;|&nbsp;
-[Docs](https://animate-it-now.netlify.app/pages/documentation.html) &nbsp;|&nbsp;
+[**Open the site**](https://animateitnow.itsanuj.tech/) &nbsp;|&nbsp;
+[Studio](https://animateitnow.itsanuj.tech/pages/studio.html) &nbsp;|&nbsp;
+[Components](https://animateitnow.itsanuj.tech/pages/components.html) &nbsp;|&nbsp;
+[Docs](https://animateitnow.itsanuj.tech/pages/documentation.html) &nbsp;|&nbsp;
 [Contribute](docs/CONTRIBUTING.md)
 
-<a href="https://animate-it-now.netlify.app/"><img src="images/demo.gif" alt="A tour of the site: the homepage, a wave loader built from a typed sentence in the studio, the component library, and the switch to light mode" width="100%"></a>
+<a href="https://animateitnow.itsanuj.tech/"><img src="images/demo.gif" alt="A tour of the site: the homepage, a wave loader built from a typed sentence in the studio, the component library, and the switch to light mode" width="100%"></a>
 
 </div>
 
@@ -146,7 +146,7 @@ AnimateItNow was part of GSSoC 2025, one of India's largest three-month open-sou
 - get recognition for their work
 - build a portfolio of real projects
 
-The [GSSoC 2025 Leaderboard](https://animate-it-now.netlify.app/pages/leaderboard.html) shows who contributed and what they built.
+The [GSSoC 2025 Leaderboard](https://animateitnow.itsanuj.tech/pages/leaderboard.html) shows who contributed and what they built.
 
 ### Project admin
 
@@ -160,7 +160,7 @@ Thank you to everyone who has built this.
 
 <a href="https://github.com/AnujShrivastava01/AnimateItNow/graphs/contributors"><img src="https://contrib.rocks/image?repo=AnujShrivastava01/AnimateItNow&max=200&columns=16" alt="Everyone who has contributed to AnimateItNow"></a>
 
-See their work on the [contributors page](https://animate-it-now.netlify.app/pages/contributors.html).
+See their work on the [contributors page](https://animateitnow.itsanuj.tech/pages/contributors.html).
 
 ## Star history
 
